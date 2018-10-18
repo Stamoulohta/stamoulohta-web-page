@@ -18,7 +18,7 @@ home:
   hide_in_urls: true
 
 pages:
-  theme: antimatter
+  theme: efterpi
   markdown:
     extra: false
   process:
