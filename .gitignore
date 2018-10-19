@@ -1,6 +1,7 @@
 *~
 *.swp
 *.swo
+*.bak
 /data
 /plugins
 /themes/antimatter

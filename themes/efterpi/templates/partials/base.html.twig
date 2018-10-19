@@ -10,13 +10,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     {% include 'partials/metadata.html.twig' %}
 
-    <link rel="icon" type="image/png" href="{{ url('theme://images/logo.png') }}" />
+    {% include 'partials/favicon.html.twig' %}
     <link rel="canonical" href="{{ page.url(true, true) }}" />
 
     {% block stylesheets %}
+        {#
         {% do assets.addCss('https://unpkg.com/purecss@1.0.0/build/pure-min.css', 100) %}
         {% do assets.addCss('https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css', 99) %}
         {% do assets.addCss('theme://css/custom.css', 98) %}
+        #}
+        {% do assets.addCss('theme://css/style.css', 100) %}
     {% endblock %}
     {{ assets.css() }}
 
@@ -27,11 +30,18 @@
 
 {% endblock head%}
 </head>
-<body id="top" class="{{ page.header.body_classes }}">
+<body class="{{ page.header.body_classes }}">
 
 {% block header %}
     <div class="header">
-        <div class="wrapper padding">
+        <div id="marquee">
+            <h1 class="bit dot-l">.</h1>
+            <h1 class="bit">
+                Stam<br/>ouloh<br/>ta
+            </h1>
+            <h2 id="description">_software developer</h2>
+            <h1 class="bit dot-r">.</h1>
+        </div>
             <a class="logo left" href="{{ base_url == '' ? '/' : base_url }}">
                 <i class="fa fa-rebel"></i>
                 {{ config.site.title }}
@@ -41,7 +51,6 @@
                 {% include 'partials/navigation.html.twig' %}
             </nav>
             {% endblock %}
-        </div>
     </div>
 {% endblock %}
 
@@ -57,6 +66,7 @@
     <div class="footer text-center">
         <div class="wrapper padding">
             <p><a href="http://getgrav.org">Grav</a> was <i class="fa fa-code"></i> with <i class="fa fa-heart"></i> by <a href="http://www.rockettheme.com">RocketTheme</a>.</p>
+            <img id="logo" src="{{ url('theme://images/logo.svg') }}"/>
         </div>
     </div>
 {% endblock %}
