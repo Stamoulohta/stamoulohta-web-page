@@ -59,7 +59,6 @@
       <use href="#pixel" fill="#FFFFFF"/>
     </pattern>
   </defs>
-  <rect id="dot" class="sprite black" x="15" y="67" width="10" height="10"/>
   <path id="outline" class="sprite black" d="M40 30 l50 0 l0 10 l80 0 l0 -10 l10 0 l0 -10 l10 0 l0 -10 l10 0 l0 -10 l30 0 l0 10 l10 0 l0 10 l10 0 l0 70 l10 0 l0 10 l10 0 l0 210 l-90 0 l0 -10 l10 0 l0 -10 l10 0 l0 -10 l10 0 l0 -10 l10 0 l0 -10 l10 0 l0 -60 l-10 0 l0 -20 l-10 0 l0 -20 l-10 0 l0 10 l-10 0 l0 20 l-10 0 l0 20 l-10 0 l0 20 l-10 0 l0 20 l-10 0 l0 20 l-10 0 l0 20 l-10 0 l0 20 l-10 0 l0 -240 l-10 0 l0 -10 l-20 0 l0 -10 l-20 0 l0 -10 l-30 0 z M140 70 l0 20 l-10 0 l0 20 l10 0 l0 -20 l10 0 l0 10 l 10 0 l0 40 l-10 0 l0 20 l-20 0 l0 110 l10 0 l0 -20 l10 0 l0 -20 l10 0 l0 -20 l10 0 l0 -20 l10 0 l0 -20 l10 0 l0 -30 l-10 0 l0 -10 l-10 0 l0 -10 l10 0 l0 -10 l10 0 l0 20 l10 0 l0 20 l10 0 l0 -30 l20 0 l0 -10 l-20 0 l0 -10 l-20 0 l0 -10 l-20 0 l0 -10 l-20 0 l0 -10 M130 120 l0 10 l10 0 l0 -10 z M180 40 l0 20 l20 0 l0 10 l20 0 l0 10 l10 0 l0 -20 l-10 0 l0 -10 l-10 0 l0 -10 z"/>
   <g id="hat-ribbon">
     <path class="sprite shadow-2" d="M180 40 l20 0 l0 10 l-10 0 l0 10 l-10 0 z"/>
