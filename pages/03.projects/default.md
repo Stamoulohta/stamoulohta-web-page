@@ -17,7 +17,5 @@ content:
 &nbsp;
 
 {% for p in page.collection %}
-<!--##{{ p.title }}-->
-{% set sum = str_replace("h1", "h2", p.summary) %}
-{{ sum }}
+{{ p.title }}
 {% endfor %}

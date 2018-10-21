@@ -17,7 +17,7 @@ taxonomy:
   language:
   tag: [a,b,c]
 cache_enable: true
-neven_cache_twig: true #best in modular pages
+never_cache_twig: true #best in modular pages
 process:
   markdown: false # use html
   twig: true      # false by default
