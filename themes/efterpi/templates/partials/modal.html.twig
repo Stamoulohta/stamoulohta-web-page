@@ -1,6 +1,9 @@
 {% block modal %}
-<div id="{{ page.id }}" class="modal hidden">
+<div id="{{ page.slug }}" class="modal hidden">
+    <div class="mdl-head"></div>
     <div class="btn blk f-right"><a onclick="hide(e)">{{ "Close>"|e }}</a></div>
+    <div class="mdl-content">
     {% block modal_content %}{% endblock %}
-</div><!-- #{{ page.id }} -->
+    </div><!-- .mdl-content -->
+</div><!-- #{{ page.slug }} -->
 {% endblock %}

@@ -19,7 +19,8 @@
         {% do assets.addCss('https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css', 99) %}
         {% do assets.addCss('theme://css/custom.css', 98) %}
         #}
-        {% do assets.addCss('theme://css/style.css', 100) %}
+        {% do assets.addCss('theme://css/normalize.css', 100) %}
+        {% do assets.addCss('theme://css/style.css', 99) %}
     {% endblock %}
     {{ assets.css() }}
 
@@ -42,14 +43,8 @@
             <h2 id="description">_software developer</h2>
             <h1 class="bit dot-r">.</h1>
         </div>
-            <a class="logo left" href="{{ base_url == '' ? '/' : base_url }}">
-                <i class="fa fa-rebel"></i>
-                {{ config.site.title }}
-            </a>
             {% block header_navigation %}
-            <nav class="main-nav">
-                {% include 'partials/navigation.html.twig' %}
-            </nav>
+            {% include 'partials/navigation.html.twig' %}
             {% endblock %}
     </div>
 {% endblock %}

@@ -1,0 +1,6 @@
+vim: ts=2:sw=2:expandtab:fileencoding=utf-8
+never_cache_twig: true
+title: About me
+subtitle: George Stamoulis
+platforms: [software developer]
+languages: null
