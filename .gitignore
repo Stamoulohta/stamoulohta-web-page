@@ -6,3 +6,8 @@
 /plugins
 /themes/antimatter
 stamoulohta_*.png
+
+# ECLIPSE #
+.buildpath
+.project
+.settings/

@@ -2,7 +2,7 @@
     <ul>
         {% for module in page.children %}
             <li class="{{ current_page }}">
-                <a onclick="show(this)" href="#{{ module.slug }}">
+                <a id="anchor{{ module.slug }}" href="#{{ module.slug }}">
                     {{ module.menu }}
                 </a>
             </li>
