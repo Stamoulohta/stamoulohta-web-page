@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- vim: set expandtab ts=2 sw=2 wrap linebreak textwidth=0 wrapmargin=0: -->
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!--
+  Copyright © George Stamoulis 2018 All Rights Reserved.
+  This picture may not be reproduced without my express consent.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" width="270" height="310" version="1.1">
+    <title>Stamoulohta</title>
+    <desc>Logo for www.stamoulohta.com</desc>
+    <metadata>Coded by George Stamoulis</metadata>
+    <style type="text/css">
+        .sprite {
+        stroke: none;
+        stroke-width: 0;
+        }
+        .pixel {
+        margin: .05;
+        stroke: none;
+        stroke-width:0;
+        }
+        .black{
+        fill: url(#cluster-black);
+        }
+        .shadow-1{
+        fill: url(#cluster-shadow-1);
+        }
+        .shadow-2{
+        fill: url(#cluster-shadow-2);
+        }
+        .shadow-3{
+        fill: url(#cluster-shadow-3);
+        }
+        .shadow-4{
+        fill: url(#cluster-shadow-4);
+        }
+        .white{
+        fill: url(#cluster-white);
+        }
+    </style>
+    <defs>
+        <rect id="pixel" class="pixel" x="0.05" y="0.05" width="9.95" height="9.95"/>
+        <pattern id="cluster-black" x="0" y="0" width="10" height="10" patternUnits="UserSpaceOnUse">
+            <use href="#pixel" fill="#000000"/>
+        </pattern>
+        <pattern id="cluster-shadow-1" x="0" y="0" width="10" height="10" patternUnits="UserSpaceOnUse">
+            <use href="#pixel" fill="#B3B3B3"/>
+        </pattern>
+        <pattern id="cluster-shadow-2" x="0" y="0" width="10" height="10" patternUnits="UserSpaceOnUse">
+            <use href="#pixel" fill="#CCCCCC"/>
+        </pattern>
+        <pattern id="cluster-shadow-3" x="0" y="0" width="10" height="10" patternUnits="UserSpaceOnUse">
+            <use href="#pixel" fill="#E6E6E6"/>
+        </pattern>
+        <pattern id="cluster-shadow-4" x="0" y="0" width="10" height="10" patternUnits="UserSpaceOnUse">
+            <use href="#pixel" fill="#F2F2F2"/>
+        </pattern>
+        <pattern id="cluster-white" x="0" y="0" width="10" height="10" patternUnits="UserSpaceOnUse">
+            <use href="#pixel" fill="#FFFFFF"/>
+        </pattern>
+    </defs>
+    <path id="outline" class="sprite black"
+          d="M40 30 l50 0 l0 10 l80 0 l0 -10 l10 0 l0 -10 l10 0 l0 -10 l10 0 l0 -10 l30 0 l0 10 l10 0 l0 10 l10 0 l0 70 l10 0 l0 10 l10 0 l0 210 l-90 0 l0 -10 l10 0 l0 -10 l10 0 l0 -10 l10 0 l0 -10 l10 0 l0 -10 l10 0 l0 -60 l-10 0 l0 -20 l-10 0 l0 -20 l-10 0 l0 10 l-10 0 l0 20 l-10 0 l0 20 l-10 0 l0 20 l-10 0 l0 20 l-10 0 l0 20 l-10 0 l0 20 l-10 0 l0 20 l-10 0 l0 -240 l-10 0 l0 -10 l-20 0 l0 -10 l-20 0 l0 -10 l-30 0 z M140 70 l0 20 l-10 0 l0 20 l10 0 l0 -20 l10 0 l0 10 l 10 0 l0 40 l-10 0 l0 20 l-20 0 l0 110 l10 0 l0 -20 l10 0 l0 -20 l10 0 l0 -20 l10 0 l0 -20 l10 0 l0 -20 l10 0 l0 -30 l-10 0 l0 -10 l-10 0 l0 -10 l10 0 l0 -10 l10 0 l0 20 l10 0 l0 20 l10 0 l0 -30 l20 0 l0 -10 l-20 0 l0 -10 l-20 0 l0 -10 l-20 0 l0 -10 l-20 0 l0 -10 M130 120 l0 10 l10 0 l0 -10 z M180 40 l0 20 l20 0 l0 10 l20 0 l0 10 l10 0 l0 -20 l-10 0 l0 -10 l-10 0 l0 -10 z"/>
+    <g id="hat-ribbon">
+        <path class="sprite shadow-2" d="M180 40 l20 0 l0 10 l-10 0 l0 10 l-10 0 z"/>
+        <rect class="sprite shadow-3" x="200" y="40" width="10" height="10"/>
+        <rect class="sprite shadow-3" x="190" y="50" width="10" height="10"/>
+        <rect class="sprite shadow-2" x="220" y="60" width="10" height="20"/>
+        <rect class="sprite shadow-4" x="200" y="50" width="20" height="20"/>
+    </g>
+    <g id="eye">
+        <rect class="sprite white" x="130" y="90" width="10" height="20"/>
+        <rect class="sprite white" x="130" y="120" width="10" height="10"/>
+    </g>
+    <g id="face">
+        <rect class="sprite shadow-1" x="130" y="160" width="10" height="110"/>
+        <rect class="sprite shadow-2" x="140" y="160" width="10" height="90"/>
+        <rect class="sprite shadow-3" x="150" y="140" width="10" height="90"/>
+        <path class="sprite shadow-4"
+              d="M140 80 l0 10 l10 0 l0 10 l10 0 l0 110 l10 0 l0 -20 l10 0 l0 -20 l10 0 l0 -30 l-10 0 l0 -10 l-10 0 l0 -10 l10 0 l0 -10 l20 0 l0 10 l10 0 l0 -10 l-10 0 l0 -10 l-20 0 l0 -10 l-20 0 l0 -10 z"/>
+        <path class="sprite shadow-2" d="M190 110 l10 0 l0 10 l10 0 l0 30 l-10 0 l0 -20 l-10 0 z"/>
+    </g>
+    <g id="hat-shadow">
+        <rect class="sprite shadow-2" x="140" y="70" width="10" height="10"/>
+        <rect class="sprite shadow-2" x="160" y="80" width="10" height="10"/>
+        <rect class="sprite shadow-2" x="180" y="90" width="10" height="10"/>
+        <rect class="sprite shadow-2" x="200" y="100" width="10" height="10"/>
+        <rect class="sprite shadow-2" x="210" y="110" width="20" height="10"/>
+    </g>
+</svg>

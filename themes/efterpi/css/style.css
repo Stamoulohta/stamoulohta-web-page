@@ -14,6 +14,7 @@
     --share-bg-color:#0065DA;
     --footer-height:1.2rem;
     --modal-width: 60%;
+    --modal-max-height: 75%;
     --trans-open-now: width .2s, max-height .4s .2s, top .2s .4s;
 }
 
@@ -167,32 +168,20 @@ h2#description {
     /* TODO: Remove scrollbar */
     display:block;
     position: absolute;
-    left: 50%;
-    top: 50%;
-    height: auto;
-    max-height: 0;
-    margin: 0;
+    max-height: var(--modal-max-height);
+    height: 0;
     width: 0;
-    border: 1px solid white;
+    margin: 0;
+    border: 0 solid white;
     background-color:var(--background-color);
     overflow-y: hidden;
     z-index: 1984;
 }
 
-/*.modal {*/
-/*-moz-transition: var(--trans-open-now);*/
-/*}*/
-
-/*.expand-now {*/
-/*-webkit-transition: width .3s,  max-height .3s .3s;*/
-/*}*/
-
-/*.expand-after {*/
-/*-webkit-transition: width .3s .6s, max-height .3s .9s;*/
-/*}*/
-
 .no-js {
     /*     TODO: Calc the position. */
+    height: auto;
+    max-height: 0;
     margin-left: calc(60% / -2);
     margin-left: -moz-calc(60% / -2);
     margin-left: -webkit-calc(60% / -2);
@@ -200,19 +189,16 @@ h2#description {
     -ms-transform: translateY(-50%);
     -moz-transform: translateY(-50%);
     -webkit-transform: translateY(-50%);
-    -webkit-transition: max-height .3s, width .3s .3s;
+    /*-webkit-transition: max-height .3s, width .3s .3s;*/
 }
 
 .no-js:target {
-    -webkit-transition: max-height .3s .9s, width .3s .6s;
-}
-
-.modal:target {
     border-width: 1px;
     max-height: 50%;
     width: var(--modal-width);
     overflow-y: auto;
     top: -50%;
+    /*-webkit-transition: max-height .3s .9s, width .3s .6s;*/
 }
 
 .fixed-top {
@@ -275,6 +261,60 @@ h2#description {
 .mdl-thesis p{
     margin: 2rem 0 0 0;
     text-align: justify;
+}
+
+/*** CURSOR ***/
+
+.mdl-thesis p:last-of-type:after {
+    content: ' _';
+    animation: blink .5s linear infinite;
+    -o-animation: blink .5s linear infinite;
+    -moz-animation: blink .5s linear infinite;
+    -webkit-animation: blink .5s linear infinite;
+}
+
+@keyframes blink {
+    from,
+    49.9% {
+        opacity: 0;
+    }
+    50%,
+    to {
+        opacity: 1;
+    }
+}
+
+@-o-keyframes blink {
+    from,
+    49.9% {
+        opacity: 0;
+    }
+    50%,
+    to {
+        opacity: 1;
+    }
+}
+
+@-moz-keyframes blink {
+    from,
+    49.9% {
+        opacity: 0;
+    }
+    50%,
+    to {
+        opacity: 1;
+    }
+}
+
+@-webkit-keyframes blink {
+    from,
+    49.9% {
+        opacity: 0;
+    }
+    50%,
+    to {
+        opacity: 1;
+    }
 }
 
 /*** BUTTONS ***/
