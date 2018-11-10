@@ -32,12 +32,10 @@
 {% block header %}
     <div class="header">
         <div id="marquee">
-            <h1 class="bit dot-l">.</h1>
-            <h1 class="bit">
-                Stam<br/>ouloh<br/>ta
-            </h1>
+            <img id="dot-l" alt="pixel dot" class="pixel" src="{{ url('theme://images/pixel.svg') }}"/>
+            <img id="stamoulohta" alt="Stamoulohta" src="{{ url('theme://images/stamoulohta.svg') }}"/>
             <h2 id="description">_software developer</h2>
-            <h1 class="bit dot-r">.</h1>
+            <img id="dot-r" alt="pixel dot" class="pixel" src="{{ url('theme://images/pixel.svg') }}"/>
         </div>
             {% block header_navigation %}
             {% include 'partials/navigation.html.twig' %}
@@ -56,6 +54,7 @@
 {% block footer %}
     <div class="footer text-center">
         <div class="wrapper padding">
+            <!-- TODO: vim commands -->
             <p><a href="http://getgrav.org">Grav</a> was <i class="fa fa-code"></i> with <i class="fa fa-heart"></i> by <a href="http://www.rockettheme.com">RocketTheme</a>.</p>
             <img id="logo" src="{{ url('theme://images/logo.svg') }}"/>
         </div>

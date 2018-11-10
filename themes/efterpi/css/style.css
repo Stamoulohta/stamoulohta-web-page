@@ -1,9 +1,4 @@
 @font-face {
-    font-family: "Connection Serif";
-    src: url(../fonts/ConnectionSerif.ttf);
-}
-
-@font-face {
     font-family: "Ubuntu Mono";
     src: url(../fonts/UbuntuMono-Regular.ttf);
 }
@@ -59,6 +54,7 @@ a:active {
 }
 
 #marquee {
+    position: relative;
     padding:6rem 0 0 2.5rem;
 }
 h1, h2 {
@@ -67,27 +63,34 @@ h1, h2 {
 
 .bit {
     display:inline-block;
-    color:black;
-    font-family: "Connection Serif", monospace;
-    font-weight: normal;
-    font-size: 12.5rem;
-    line-height: 8.75rem;
 }
 
-.dot-l{
-    position: relative;
-    bottom: 28.75rem;
+.pixel {
+    position: absolute;
+    height: 1.66rem;
+    width: auto;
+}
+
+#stamoulohta {
+    display: inline-block;
+    height: 35rem;
+    width: auto;
+}
+
+#dot-l {
+    top: 3rem;
     left: 4.15rem;
 }
-.dot-r{
-    float:right;
-    margin: 16rem 55rem 0 0;
+
+#dot-r {
+    top: 16rem;
+    right: 55rem;
 }
 
 h2#description {
     display: inline-block;
     position: relative;
-    right: 21rem;
+    right: 28rem;
     bottom: 0.5rem;
     font-weight: normal;
     font-size: 2.25rem;
@@ -95,7 +98,7 @@ h2#description {
 
 #logo {
     position: absolute;
-    height: 56rem;
+    height: 51.6rem;
     width: auto;
     bottom: 0;
     right: 0;
