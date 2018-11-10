@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- vim: set expandtab ts=2 sw=2 wrap linebreak textwidth=0 wrapmargin=0: -->
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!--
+  Copyright © George Stamoulis 2018 All Rights Reserved.
+  This picture may not be reproduced without my express consent.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" width="290" height="210" version="1.1">
+  <title>Stamoulohta</title>
+  <desc>Pixelated font for use in efterpi theme</desc>
+  <metadata>Coded by George Stamoulis</metadata>
+  <style type="text/css">
+    #pixel {
+      margin: .05;
+      stroke: none;
+      stroke-width:0;
+      fill: #000000;
+    }
+  </style>
+  <defs>
+    <rect id="pixel" x="0.05" y="0.05" width="9.95" height="9.95"/>
+    <g id="s">
+      <use href="#pixel" x="10"  y="0" />
+      <use href="#pixel" x="20"  y="0" />
+      <use href="#pixel" x="30"  y="0" />
+      <use href="#pixel" x="0"   y="10"/>
+      <use href="#pixel" x="40"  y="10"/>
+      <use href="#pixel" x="0"   y="20"/>
+      <use href="#pixel" x="10"  y="30"/>
+      <use href="#pixel" x="20"  y="30"/>
+      <use href="#pixel" x="30"  y="30"/>
+      <use href="#pixel" x="40"  y="40"/>
+      <use href="#pixel" x="0"   y="50"/>
+      <use href="#pixel" x="40"  y="50"/>
+      <use href="#pixel" x="10"  y="60"/>
+      <use href="#pixel" x="20"  y="60"/>
+      <use href="#pixel" x="30"  y="60"/>
+    </g>
+    <g id="t">
+      <use href="#pixel" x="10"  y="0" />
+      <use href="#pixel" x="10"  y="10"/>
+      <use href="#pixel" x="0"   y="20"/>
+      <use href="#pixel" x="10"  y="20"/>
+      <use href="#pixel" x="20"  y="20"/>
+      <use href="#pixel" x="30"  y="20"/>
+      <use href="#pixel" x="10"  y="30"/>
+      <use href="#pixel" x="10"  y="40"/>
+      <use href="#pixel" x="10"  y="50"/>
+      <use href="#pixel" x="30"  y="50"/>
+      <use href="#pixel" x="20"  y="60"/>
+      <use href="#pixel" x="30"  y="60"/>
+    </g>
+    <g id="a">
+      <use href="#pixel" x="10"  y="0" />
+      <use href="#pixel" x="20"  y="0" />
+      <use href="#pixel" x="30"  y="0" />
+      <use href="#pixel" x="40"  y="0" />
+      <use href="#pixel" x="0"   y="10"/>
+      <use href="#pixel" x="50"  y="10"/>
+      <use href="#pixel" x="0"   y="20"/>
+      <use href="#pixel" x="50"  y="20"/>
+      <use href="#pixel" x="0"   y="30"/>
+      <use href="#pixel" x="40"  y="30"/>
+      <use href="#pixel" x="50"  y="30"/>
+      <use href="#pixel" x="10"  y="40"/>
+      <use href="#pixel" x="20"  y="40"/>
+      <use href="#pixel" x="30"  y="40"/>
+      <use href="#pixel" x="50"  y="40"/>
+      <use href="#pixel" x="60"  y="40"/>
+    </g>
+    <g id="m">
+      <use href="#pixel" x="0"   y="0" />
+      <use href="#pixel" x="10"  y="0" />
+      <use href="#pixel" x="30"  y="0" />
+      <use href="#pixel" x="40"  y="0" />
+      <use href="#pixel" x="60"  y="0" />
+      <use href="#pixel" x="70"  y="0" />
+      <use href="#pixel" x="10"  y="10"/>
+      <use href="#pixel" x="20"  y="10"/>
+      <use href="#pixel" x="50"  y="10"/>
+      <use href="#pixel" x="80"  y="10"/>
+      <use href="#pixel" x="10"  y="20"/>
+      <use href="#pixel" x="50"  y="20"/>
+      <use href="#pixel" x="80"  y="20"/>
+      <use href="#pixel" x="10"  y="30"/>
+      <use href="#pixel" x="50"  y="30"/>
+      <use href="#pixel" x="80"  y="30"/>
+      <use href="#pixel" x="0"   y="40"/>
+      <use href="#pixel" x="10"  y="40"/>
+      <use href="#pixel" x="20"  y="40"/>
+      <use href="#pixel" x="40"  y="40"/>
+      <use href="#pixel" x="50"  y="40"/>
+      <use href="#pixel" x="60"  y="40"/>
+      <use href="#pixel" x="80"  y="40"/>
+      <use href="#pixel" x="90"  y="40"/>
+    </g>
+    <g id="o">
+      <use href="#pixel" x="10"  y="0" />
+      <use href="#pixel" x="20"  y="0" />
+      <use href="#pixel" x="30"  y="0" />
+      <use href="#pixel" x="0"   y="10"/>
+      <use href="#pixel" x="40"  y="10"/>
+      <use href="#pixel" x="0"   y="20"/>
+      <use href="#pixel" x="40"  y="20"/>
+      <use href="#pixel" x="0"   y="30"/>
+      <use href="#pixel" x="40"  y="30"/>
+      <use href="#pixel" x="10"  y="40"/>
+      <use href="#pixel" x="20"  y="40"/>
+      <use href="#pixel" x="30"  y="40"/>
+    </g>
+    <g id="u">
+      <use href="#pixel" x="0"   y="0" />
+      <use href="#pixel" x="40"  y="0" />
+      <use href="#pixel" x="0"   y="10"/>
+      <use href="#pixel" x="40"  y="10"/>
+      <use href="#pixel" x="0"   y="20"/>
+      <use href="#pixel" x="40"  y="20"/>
+      <use href="#pixel" x="0"   y="30"/>
+      <use href="#pixel" x="30"  y="30"/>
+      <use href="#pixel" x="40"  y="30"/>
+      <use href="#pixel" x="10"  y="40"/>
+      <use href="#pixel" x="20"  y="40"/>
+      <use href="#pixel" x="40"  y="40"/>
+      <use href="#pixel" x="50"  y="40"/>
+    </g>
+    <g id="l">
+      <use href="#pixel" x="0"   y="0" />
+      <use href="#pixel" x="0"   y="10"/>
+      <use href="#pixel" x="0"   y="20"/>
+      <use href="#pixel" x="0"   y="30"/>
+      <use href="#pixel" x="0"   y="40"/>
+      <use href="#pixel" x="0"   y="50"/>
+      <use href="#pixel" x="0"   y="60"/>
+    </g>
+    <g id="h">
+      <use href="#pixel" x="0"   y="0" />
+      <use href="#pixel" x="10"  y="0" />
+      <use href="#pixel" x="10"  y="10"/>
+      <use href="#pixel" x="10"  y="20"/>
+      <use href="#pixel" x="30"  y="20"/>
+      <use href="#pixel" x="40"  y="20"/>
+      <use href="#pixel" x="10"  y="30"/>
+      <use href="#pixel" x="20"  y="30"/>
+      <use href="#pixel" x="50"  y="30"/>
+      <use href="#pixel" x="10"  y="40"/>
+      <use href="#pixel" x="50"  y="40"/>
+      <use href="#pixel" x="10"  y="50"/>
+      <use href="#pixel" x="50"  y="50"/>
+      <use href="#pixel" x="0"   y="60"/>
+      <use href="#pixel" x="10"  y="60"/>
+      <use href="#pixel" x="20"  y="60"/>
+      <use href="#pixel" x="40"  y="60"/>
+      <use href="#pixel" x="50"  y="60"/>
+      <use href="#pixel" x="60"  y="60"/>
+    </g>
+  </defs>
+
+  <use href="#s" x="0"   y="0" />
+  <use href="#t" x="60"  y="0" />
+  <use href="#a" x="110" y="20"/>
+  <use href="#m" x="190" y="20"/>
+  <use href="#o" x="0"   y="90"/>
+  <use href="#u" x="60"  y="90"/>
+  <use href="#l" x="130" y="70"/>
+  <use href="#o" x="150" y="90"/>
+  <use href="#h" x="210" y="70"/>
+  <use href="#t" x="0"   y="140"/>
+  <use href="#a" x="50"  y="160"/>
+
+</svg>
