@@ -13,21 +13,21 @@
     #pixel {
       margin: .05;
       stroke: none;
-      stroke-width:0;
+      stroke-width: 0;
   }
   .black{
     fill: #000000;
-    }
-    .sdw-1{
+  }
+  .sdw-1{
     fill: #B3B3B3;
-    }
-    .sdw-2{
+  }
+  .sdw-2{
     fill: #CCCCCC;
-    }
-    .sdw-3{
+  }
+  .sdw-3{
     fill: #E6E6E6;
-    }
-    .sdw-4{
+  }
+  .sdw-4{
     fill: #F2F2F2;
   }
   .white{
