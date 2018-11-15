@@ -1,0 +1,10 @@
+{% extends 'partials/modal.html.twig' %}
+
+{% block modal_content %}
+    {% for item in page.collection %}
+        <div class="mdl-project">
+            {{ item.title }}
+            {{ item.content }}
+        </div><!-- .mdl-project -->
+    {% endfor %}
+{% endblock %}

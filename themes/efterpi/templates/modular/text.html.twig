@@ -1,12 +1,14 @@
 {% extends 'partials/modal.html.twig' %}
 
 {% block modal_content %}
-    <h3 class="mdl-title">{{ page.title }}</h3>
-    <h5 class="mdl-subtitle">{{ page.header.subtitle }}</h5>
-    {% for platform in page.header.platforms %}
-        <h5 class="mdl-platform">{{ platform }}</h5>
-    {% endfor %}
-    <div class="mdl-thesis">
-        {{ page.content }}
+    <div class="mdl-content">
+        <h3 class="mdl-title">{{ page.title }}</h3>
+        <h5 class="mdl-subtitle">{{ page.header.subtitle }}</h5>
+        {% for platform in page.header.platforms %}
+            <h5 class="mdl-platform">{{ platform }}</h5>
+        {% endfor %}
+        <div class="mdl-thesis">
+            {{ page.content }}
+        </div><!-- .mdl-thesis -->
     </div><!-- .mdl-content -->
 {% endblock %}

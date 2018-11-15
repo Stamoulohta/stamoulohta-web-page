@@ -1,7 +1,3 @@
----
-vim: wrap:linebreak:nolist:ts=2:sw=2:expandtab:fileencoding=utf-8:spell:spelllang=en_us:
----
-
 # Under Construction
 ## Brake your site in privacy
 ![superman](superman.gif?style=margin:auto;display:block;)
@@ -31,3 +27,4 @@ Under construction is a Wordpress plugin that shows -you guessed it- an **under 
 !!! * [wordpress](#)
 
 <span class="right orange">[fb](www.facebook.com) | [ig](www.instagram.com) | [tw](www.twitter.com) | [ld](www.linkdin.com)</span>
+[modeline]: # ( vim: set ts=2 sw=2 expandtab wrap linebreak nolist textwidth=0 wrapmargin=0 fileencoding=utf-8: )

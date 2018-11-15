@@ -228,6 +228,15 @@ h2#description {
     margin: 3rem;
 }
 
+.mdl-project {
+    border-bottom: solid white 1px;
+    padding: 3rem;
+}
+
+.mdl-project:last-of-type {
+    border-bottom: 0;
+}
+
 .mdl-title {
     color: black;;
     font-weight: normal;

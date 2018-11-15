@@ -1,0 +1,10 @@
+vim: ts=2:sw=2:expandtab:fileencoding=utf-8
+onepage_menu: true
+title: Projects
+never_cache_twig: true
+content:
+  items: '@self.modular'
+  pagination: false
+  order:
+    by: date
+    dir: desc
