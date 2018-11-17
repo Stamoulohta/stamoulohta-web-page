@@ -1,9 +1,11 @@
 vim: ts=2:sw=2:expandtab:fileencoding=utf-8
+
+category: page
 title: Contact
 subtitle: drop me a line
 platform: [g.a.stamoulis@gmail.com]
-published: true
 
+language: en-US
 never_cache_twig: true
 
 summary:

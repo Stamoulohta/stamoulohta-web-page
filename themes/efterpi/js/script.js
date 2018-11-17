@@ -10,13 +10,23 @@ $('document').ready(function () {
     maxPix();
     $('.modal').each(function () {
 
-        let anchor = $('#anchor' + this.id);
-        let y = anchor.parent('li').position().top + (anchor.parent('li').outerHeight(true) / 2);
-        let x = anchor.parent('li').position().left + anchor.parent('li').width();
-        $(this).css({
-            top: y,
-            left: x
-        });
+        let li = $(`#li${this.id}`);
+        if (li.length) {
+            console.log(typeof li);
+            let y = li.position().top + (li.outerHeight(true) / 2);
+            let x = li.position().left + li.width();
+            $(this).css({
+                top: y,
+                left: x
+            });
+        } else {
+            // TODO: fix position and animation.
+            $(this).css({
+                top: '30%',
+                left: '20%'
+            })
+
+        }
     });
 
     $(window).on('hashchange', show);
@@ -46,7 +56,7 @@ function show() {
         let id = currModal.attr('id');
         $('title').text((id ? id + ' | ' : '') + 'Stamoulohta');
         $('.current').removeClass('current');
-        $(`a[href="#${id}"]`).closest('li').addClass('current');
+        $(`#li${id}`).addClass('current');
         currModal.t = currModal.position().top;
         currModal.stop(true, true).delay(prevModal ? 400 : 0)
             .animate({borderWidth: 1}, 1)
@@ -72,6 +82,8 @@ function show() {
                         next();
                     });
             });
+    } else {
+        if (window.location.hash) window.location.hash = '_error';
     }
 }
 

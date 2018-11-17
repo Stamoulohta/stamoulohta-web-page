@@ -1,6 +1,9 @@
 vim: ts=2:sw=2:expandtab:fileencoding=utf-8
 
-category: modal
+category: page
+visible: true
+onpage_menu: true
+
 title: About me
 subtitle: George Stamoulis
 platform: [software developer]

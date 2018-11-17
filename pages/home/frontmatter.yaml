@@ -1,6 +1,11 @@
 vim: ts=2:sw=2:expandtab:fileencoding=utf-8
-onepage_menu: true
+
+category: page
+title: Projects
+
+language: en-US
 never_cache_twig: true
+
 content:
   items: @self.modular
   order:
