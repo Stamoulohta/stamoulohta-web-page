@@ -162,7 +162,19 @@ h2#description {
 }
 
 .main-nav li:hover, .main-nav li.active {
+    background-color: black;
+}
+
+.main-nav li:hover a, .main-nav li.active a {
+    color: white;
+}
+
+.main-nav li.current {
     background-color: white;
+}
+
+.main-nav li.current a {
+    color: black;
 }
 
 .main-nav a:before {
