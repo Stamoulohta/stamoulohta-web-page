@@ -1,0 +1,30 @@
+vim: ts=2:sw=2:expandtab:fileencoding=utf-8
+title: Contact
+subtitle: drop me a line
+platform: [g.a.stamoulis@gmail.com]
+published: true
+
+never_cache_twig: true
+
+summary:
+  enabled: false
+markdown:
+  extra: false
+metadata:
+  generator: 'Grav'
+  description: 'Stamoulohta Contact Page'
+  keywords: 'stamoulohta, contact, email, phone, address, stamoulis'
+  author: 'George Stamoulis'
+  #facebook meta
+  'og:title': 'Contact Stamoulohta'
+  'og:type': 'article'
+  'og:url': http://stamoulohta.com/#_contact
+  #  'og:image': http://stamoulogta.com/the_image.jpg
+
+  #  'fb:app_id': todo
+  #twitter meta
+  'twitter:card': summary
+  #  'twitter:site' : @flickr
+  'twitter:title': Contact
+  'twitter:description': Contact Stamoulohta, application developer based in Greece
+#  'twitter:image' : https://farm6.staticflickr.com/5510/14338202952_93595258ff_z.jpg

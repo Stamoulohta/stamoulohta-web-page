@@ -1,0 +1,36 @@
+vim: ts=2:sw=2:expandtab:fileencoding=utf-8
+
+category: project
+title: Pixel8.me
+subtitle: online image creation application
+proglang: [js, html, css]
+platform: [web]
+link: {github: http://www.github.com/Stamoulohta}
+share: {fb: http://www.facebook.com, ig: http://www.instagram.com, tw: http://www.twitter.com}
+
+never_cache_twig: true
+language: en-US
+
+summary:
+  enabled: false
+  size: 0 # delimeter
+
+metadata:
+  generator: 'Grav'
+  description: 'Online application for creating pixelated images in any size and format.'
+  keywords: 'pixelate, pixify, 8-bit, stamoulohta, application, image-manipulation, image-creation, favicon, ico, svg, png, jpg, paint'
+  author: 'George Stamoulis'
+
+  #facebook meta
+  'og:title': 'Pixel8.me'
+  'og:type': 'article'
+  'og:url': http://stamoulohta.com/#_projects/px8.me
+  'og:image': http://stamoulogta.com/the_image.jpg
+  #  'fb:app_id': todo
+
+  #twitter meta
+  'twitter:card': summary
+  'twitter:site': @flickr
+  'twitter:title': Pixel8.me
+  'twitter:description': The best web application for creating pixelated images in any size and format.
+#  'twitter:image' : https://farm6.staticflickr.com/5510/14338202952_93595258ff_z.jpg

@@ -4,11 +4,16 @@
     <div class="mdl-content">
         <h3 class="mdl-title">{{ page.title }}</h3>
         <h5 class="mdl-subtitle">{{ page.header.subtitle }}</h5>
-        {% for platform in page.header.platforms %}
-            <h5 class="mdl-platform">{{ platform }}</h5>
+        {% for platform in page.header.platform %}
+            <h5 class="mdl-info mdl-platform">{{ platform }}</h5>
         {% endfor %}
         <div class="mdl-thesis">
             {{ page.content }}
         </div><!-- .mdl-thesis -->
     </div><!-- .mdl-content -->
+    <div class="proj-link share"><p>
+            {% for key, value in page.header.share %}
+                <span class="proj-sr"><a href="{{ value }}">{{ key }}</a></span>
+            {% endfor %}
+        </p></div>
 {% endblock %}

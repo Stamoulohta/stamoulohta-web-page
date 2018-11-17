@@ -40,6 +40,10 @@ body {
     padding-bottom: var(--footer-height);
 }
 
+p {
+    font-size: 1.33rem;
+}
+
 a {
     color: var(--tag-color);
     text-decoration: none;
@@ -116,8 +120,18 @@ h2#description {
     text-align: center;
 }
 
+#vim {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    border: none;
+    background-color: transparent;
+    color: white;
+}
+
 .footer p {
-    margin:0;
+    font-size: 1em;
+    margin: 0;
 }
 
 /** COLORS **/
@@ -221,7 +235,13 @@ h2#description {
 }
 
 .mdl-x {
-    float: right;
+    position: absolute;
+    right: 0;
+}
+
+.mdl-flex {
+    display: flex;
+    flex-direction: column;
 }
 
 .mdl-content {
@@ -230,6 +250,22 @@ h2#description {
 
 .mdl-project {
     border-bottom: solid white 1px;
+}
+
+.proj-page {
+    height: 15em;
+    overflow: hidden !important;
+}
+
+.more {
+    margin: 3rem 0 1rem 9rem;
+}
+
+.more > a {
+    color: black;
+}
+
+.mdl-proj-content {
     padding: 3rem;
 }
 
@@ -249,12 +285,15 @@ h2#description {
     margin: 0.2rem 0;
 }
 
-.mdl-platform {
+.mdl-info {
     display: inline-block;
     font-weight: normal;
     font-size: 1.4rem;
-    color: var(--tag-color);
     margin: 0;
+}
+
+.mdl-platform {
+    color: var(--tag-color);
 }
 
 .mdl-platform:before{
@@ -265,6 +304,15 @@ h2#description {
     content: ')';
 }
 
+.mdl-projlang {
+    float: right;
+}
+
+.mdl-projlang + .mdl-projlang:after {
+    content: '|';
+    margin: 0 .5em;
+}
+
 .mdl-thesis {
     font-size: 1.4rem;
     margin: 0 6rem;
@@ -273,6 +321,46 @@ h2#description {
 .mdl-thesis p{
     margin: 2rem 0 0 0;
     text-align: justify;
+}
+
+.proj-link {
+    display: inline-block;
+    padding: .5em;
+}
+
+.proj-link > p {
+    font-size: 1.16rem;
+    margin: 0;
+}
+
+.proj-link a {
+    color: white;
+}
+
+.proj-dl + .proj-dl:before {
+    content: '|';
+    margin: 0 .5em;
+}
+
+.proj-sr + .proj-sr:before {
+    content: '|';
+    margin: 0 .5em;
+}
+
+.download {
+    background-color: black;
+}
+
+.proj-dl:first-of-type:before {
+    content: "Download: ";
+}
+
+.share {
+    background-color: var(--share-bg-color);
+}
+
+.proj-sr:first-of-type:before {
+    content: "Share: ";
 }
 
 /*** CURSOR ***/

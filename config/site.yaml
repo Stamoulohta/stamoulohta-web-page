@@ -6,7 +6,7 @@ author:
   email: 'g.a.stamoulis@gmail.com'
 metadata:
   description: 'Stamoulohta is where I showcase my projects.'
-taxonomies: [category, tags, language]
+taxonomies: [category, platform, proglang]
 summary:
   enabled: true
   format: short

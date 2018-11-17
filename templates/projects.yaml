@@ -1,0 +1,45 @@
+vim: ts=2:sw=2:expandtab:fileencoding=utf-8
+title: for browser and search engines
+slug: for the url
+menu: text used in navigation
+date: defaults to last modified time
+published: false
+visible: true if page directory has a numerical prefix eg 01.
+ssl: force ssl
+redirect: #
+summary:
+  enabled:
+  size: 0 # delimeter
+template: custom
+template_format: xml twig json etc
+taxonomy:
+  category:
+  language:
+  tag: [a,b,c]
+cache_enable: true
+never_cache_twig: true #best in modular pages
+process:
+  markdown: false # use html
+  twig: true      # false by default
+twig_first: true if it generates content to be processed by the Markdown compiler
+markdown:
+  extra: false
+http_response_code: 404
+metadata:
+  refresh: 60
+  generator: 'Grav'
+  description: 'My Page Description'
+  keywords: 'comma, separated'
+  author: 'George Stamoulis'
+  #facebook meta
+  'og:title': 'Page title'
+  'og:type': 'website' 'article'
+  'og:url': http://stamoulohta.com/title/etc
+  'og:image': http://stamoulogta.com/the_image.jpg
+  'fb:app_id': todo
+  #twitter meta
+  'twitter:card': summary
+  'twitter:site': @flickr
+  'twitter:title': Your Page Title
+  'twitter:description': Your page description can contain summary information
+  'twitter:image': https://farm6.staticflickr.com/5510/14338202952_93595258ff_z.jpg
