@@ -17,13 +17,13 @@
         </div><!-- .mdl-proj-content -->
         <div class="proj-link download"><p>
                 {% for key, value in page.header.link %}
-                    <a class="proj-dl" href="{{ value }}">{{ key }}</a>
+                    <a class="proj-dl" target="_blank" href="{{ value }}">{{ key }}</a>
                 {% endfor %}
             </p></div>
         <br/>
         <div class="proj-link share"><p>
                 {% for key, value in page.header.share %}
-                    <span class="proj-sr"><a href="{{ value }}">{{ key }}</a></span>
+                    <span class="proj-sr"><a target="_blank" href="{{ value }}">{{ key }}</a></span>
                 {% endfor %}
             </p></div>
     </div>
