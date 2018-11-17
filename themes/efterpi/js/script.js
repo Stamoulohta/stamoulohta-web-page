@@ -46,15 +46,25 @@ function show() {
     hide();
     if (currModal) {
         currModal.t = currModal.position().top;
-        // let h = 250;
+        let wh = window.innerHeight;
 
         currModal.stop(true, true).delay(prevModal ? 400 : 0)
             .animate({borderWidth: 1}, 1)
             .animate({width: modalWidth}, 200, 'linear', function () {
-            let h = this.scrollHeight;
-            h = h < modalMaxHeight ? (h / 2) + 1 : (modalMaxHeight / 2);
-                $(this).animate({height: h}, 100, 'linear')
-                    .animate({height: (h * 2), top: (currModal.t - h)}, 100, 'linear')
+                let h = this.scrollHeight < modalMaxHeight ? this.scrollHeight + 1 : modalMaxHeight;
+                let overflow = wh - (currModal.t + h);
+                let stepA = overflow < 0 ? h + overflow : h / 2;
+                let finTop = (wh - h) / 2;
+                finTop = finTop + h > currModal.t ? finTop : currModal.t - h + 10;
+
+                let time = 300;
+                let timeA = (time * (2 / 3)) / (h / stepA);
+                let timeB = (time * (2 / 3)) - timeA;
+                let timeC = time * (1 / 3);
+
+                $(this).animate({height: stepA}, timeA, 'linear')
+                    .animate({height: h, top: (currModal.t - (h / 2))}, timeB, 'linear')
+                    .animate({top: finTop}, timeC, 'linear')
                     .queue(function (next) {
                         $(this).css({overflowY: 'auto'});
                         next();
