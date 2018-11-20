@@ -12,20 +12,12 @@ $('document').ready(function () {
 
         let li = $(`#li${this.id}`);
         if (li.length) {
-            console.log(typeof li);
             let y = li.position().top + (li.outerHeight(true) / 2);
             let x = li.position().left + li.width();
             $(this).css({
                 top: y,
                 left: x
             });
-        } else {
-            // TODO: fix position and animation.
-            $(this).css({
-                top: '30%',
-                left: '20%'
-            })
-
         }
     });
 
@@ -48,10 +40,13 @@ function maxPix() {
 }
 
 function show() {
-    prevModal = currModal;
-    currModal = $(':target');
-    currModal = currModal.length !== 1 ? null : currModal;
-    hide();
+    // TODO: Clean up this mess!
+    prevModal = currModal ? currModal : prevModal;
+    let e = $(':target');
+    currModal = e.hasClass('modal') ? e : e.closest('.modal');
+    let change = !currModal.is(prevModal);
+    currModal = currModal.length !== 0 && change ? currModal : null;
+    change && hide();
     if (currModal) {
         let id = currModal.attr('id');
         $('title').text((id ? id + ' | ' : '') + 'Stamoulohta');
@@ -76,14 +71,16 @@ function show() {
 
                 $(this).animate({height: hh}, timeA, 'linear')
                     .animate({height: h, top: ht}, timeB, 'linear')
-                    .animate({top: ft}, timeC, 'linear')
+                    .animate({top: ft}, timeC, 'linear', expand(e))
                     .queue(function (next) {
                         $(this).css({overflowY: 'auto'});
                         next();
                     });
             });
     } else {
-        if (window.location.hash) window.location.hash = '_error';
+        // TODO: Implement in project.
+        if (e.length === 0 && window.location.hash) window.location.hash = '';
+        else expand(e);
     }
 }
 
@@ -97,6 +94,11 @@ function hide() {
         $(this).css({borderWidth: 0});
         next();
     });
+}
+
+function expand(e) {
+    if (e.hasClass('expanded')) return;
+    e.closest('.mdl-project').siblings();
 }
 
 function vim() {

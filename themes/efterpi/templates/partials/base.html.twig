@@ -30,16 +30,16 @@
 <body class="{{ page.header.body_classes }}">
 
 {% block header %}
-    <div class="header">
+    <div id="header">
         <div id="marquee">
             <img id="dot-l" alt="pixel dot" class="pixel" src="{{ url('theme://images/pixel.svg') }}"/>
             <img id="stamoulohta" alt="Stamoulohta" src="{{ url('theme://images/stamoulohta.svg') }}"/>
-            <h2 id="description">_software developer</h2>
+            <h1 id="description">{{ page.title }}</h1>
             <img id="dot-r" alt="pixel dot" class="pixel" src="{{ url('theme://images/pixel.svg') }}"/>
         </div>
-            {% block header_navigation %}
+        {% block header_navigation %}
             {% include 'partials/navigation.html.twig' %}
-            {% endblock %}
+        {% endblock %}
     </div>
 {% endblock %}
 
