@@ -1,10 +1,17 @@
+// jQuery.noConflict();
+
+
 var prevModal = null;
 var currModal = null;
 var modalWidth, modalMaxHeight;
 
-//TODO: manage metatags!
+//TODO: mutate meta!
 
-$('document').ready(function () {
+let mutagen = function ($) {
+
+};
+
+let old = function () {
     $('.no-js').removeClass('no-js');
     modalWidth = getComputedStyle(document.body).getPropertyValue('--modal-width').trim();
     maxPix();
@@ -30,7 +37,7 @@ $('document').ready(function () {
         if (e.key === 'Escape') window.location.hash = '';
         else if (e.key === ':') vim();
     });
-});
+};
 
 function maxPix() {
     let mmp = getComputedStyle(document.body).getPropertyValue('--modal-max-height').trim();
@@ -103,3 +110,6 @@ function expand(e) {
 
 function vim() {
 }
+
+
+$('document').ready(old);
