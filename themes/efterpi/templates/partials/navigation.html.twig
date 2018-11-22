@@ -1,13 +1,11 @@
 <nav class="main-nav">
-    <ul>
         {% for module in page.children %}
             {% if not module.header.hidden %}
-                <li id="li{{ module.slug }}">
+                <div class="nav-item" id="menu{{ module.slug }}">
                     <a href="#{{ module.slug }}">
                         {{ module.menu }}
                     </a>
-                </li>
+                </div>
             {% endif %}
         {% endfor %}
-    </ul>
 </nav>

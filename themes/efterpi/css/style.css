@@ -10,7 +10,7 @@
     --footer-height:1.2rem;
     --modal-width: 60%;
     --modal-max-height: 75%;
-    --trans-open-now: width .2s, max-height .4s .2s, top .2s .4s;
+    --nav-item-width: 15rem;
 }
 
 * {
@@ -23,19 +23,21 @@
 html {
     width:100%;
     font-size:12px;
+    overflow-y: auto;
     box-sizing: border-box;
     -webkit-box-sizing: border-box;
     -moz-box-sizing: border-box;
-    overflow-y: auto;
 }
 
 body {
     position: relative;
     min-height: 99.95vh;
+    width: 100%;
     margin:0;
+    overflow: hidden;
+    padding-bottom: var(--footer-height);
     background-color:var(--background-color);
     color: white;
-    padding-bottom: var(--footer-height);
 }
 
 p {
@@ -54,6 +56,22 @@ a:visited {
 a:active {
     color: red;
 }
+
+/** COLORS **/
+
+.blk {
+    background-color: black;
+}
+
+.wht {
+    background-color: white;
+}
+
+.blu {
+    background-color: blue;
+}
+
+/** HEADER **/
 
 #header {
     display: flex;
@@ -113,6 +131,58 @@ h1#description:before {
     content: "_";
 }
 
+/** NAVIGATION **/
+
+.main-nav {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    align-items: flex-end;
+    width: 20%;
+    min-width: var(--nav-item-width);
+    height: 9rem; /* TODO: make height dynamic */
+    margin-top: 5rem;
+    color: black;
+    font-size: 1.5rem;
+}
+
+.nav-item {
+    display: block;
+    width: var(--nav-item-width);
+}
+
+.nav-item:hover, .nav-item.active {
+    background-color: black;
+}
+
+.nav-item:hover a, .nav-item.active a {
+    color: white;
+}
+
+.nav-item.current {
+    background-color: white;
+}
+
+.nav-item.current a {
+    color: black;
+}
+
+.main-nav a:before {
+    content: '- ';
+}
+
+.main-nav a:after {
+    content: ':';
+    margin-left: -0.5rem;
+}
+
+.main-nav a {
+    color: black;
+    text-decoration: none;
+}
+
+/** LOGO **/
+
 #logo {
     position: absolute;
     height: 51.6rem;
@@ -145,64 +215,6 @@ h1#description:before {
 .footer p {
     font-size: 1em;
     margin: 0;
-}
-
-/** COLORS **/
-
-.blk { background-color: black; }
-.wht { background-color: white; }
-.blu { background-color: blue ; }
-
-/** NAVIGATION **/
-
-.main-nav {
-    display: inline-block;
-    margin: 8rem 0 0 18rem;
-    color: black;
-    font-size: 1.5rem;
-}
-
-.main-nav ul {
-    margin: 0;
-    padding:0;
-    list-style: none;
-}
-
-.main-nav li {
-    display: block;
-    width: 15rem;
-    margin: 2rem 0;
-
-}
-
-.main-nav li:hover, .main-nav li.active {
-    background-color: black;
-}
-
-.main-nav li:hover a, .main-nav li.active a {
-    color: white;
-}
-
-.main-nav li.current {
-    background-color: white;
-}
-
-.main-nav li.current a {
-    color: black;
-}
-
-.main-nav a:before {
-    content: '- ';
-}
-
-.main-nav a:after {
-    content: ':';
-    margin-left: -0.5rem;
-}
-
-.main-nav a {
-    color: black;
-    text-decoration: none;
 }
 
 /** MODAL **/
