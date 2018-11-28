@@ -8,10 +8,6 @@ platform: [g.a.stamoulis@gmail.com]
 language: en-US
 never_cache_twig: true
 
-summary:
-  enabled: false
-markdown:
-  extra: false
 metadata:
   generator: 'Grav'
   description: 'Stamoulohta Contact Page'
@@ -30,3 +26,24 @@ metadata:
   'twitter:title': Contact
   'twitter:description': Contact Stamoulohta, application developer based in Greece
 #  'twitter:image' : https://farm6.staticflickr.com/5510/14338202952_93595258ff_z.jpg
+
+form:
+  name: contact
+  fields:
+    - email: message
+      label: Want to send a message?
+      placeholder: type your message here_
+      type: textarea
+      validate:
+        required: true
+  buttons:
+    - type: submit
+      value: Send message >
+  process:
+    - email:
+        from: "{{ config.email.from }}"
+        to: "{{ config.email.to }}"
+        subject: "[Stamoulohta] Message"
+        body: "{{ form.value.message }}"
+    - message: Message send
+    - display: thankyou
