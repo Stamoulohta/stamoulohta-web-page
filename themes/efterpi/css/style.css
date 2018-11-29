@@ -8,9 +8,9 @@
     --tag-color:#F8E71C;
     --share-bg-color:#0065DA;
     --footer-height:1.2rem;
-    --modal-width: 60%;
-    --modal-max-height: 75%;
     --nav-item-width: 15rem;
+    --modal-max-height: 75%; /* XXX: keep as percentage */
+    --modal-width: 60%; /* XXX: keep as percentage */
 }
 
 * {
