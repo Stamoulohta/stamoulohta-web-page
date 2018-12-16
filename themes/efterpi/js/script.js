@@ -1,4 +1,4 @@
-let Animator = function () {
+const Animator = function () {
 
     const timeStep = 1;     // milliseconds
     const frameStep = 20;   // pixels
@@ -12,19 +12,27 @@ let Animator = function () {
     let modalMaxHeight = null;
     let modalWidth = null;
 
-    function setLimits() {
+    const setLimits = function () {
         documentHeight = document.body.clientHeight;
         modalMaxHeight = documentHeight * (CssModalMaxHeight / 100);
         modalWidth = document.body.clientWidth * (CssModalWidth / 100);
-    }
+    };
 
-    function setAnchor(id) {
+    const setAnchor = function (id) {
         const navItemRect = document.getElementById(`menu${id}`).getBoundingClientRect();
         CssStartLeft = navItemRect.right;
         CssStartTop = navItemRect.top + 1;
-    }
+    };
 
-    function show(modal) {
+    const markMenu = function (mID, current) {
+        console.log(`#menu${mID}`);
+        const navItem = document.querySelector(`#menu${mID}`);
+        if (current) navItem.className += " current";
+        else navItem.className = navItem.className.replace(/\bcurrent\b/g, "");
+    };
+
+    const show = function (modal) {
+        markMenu(modal.id, true);
         setLimits();
         setAnchor(modal.id);
         modal.style.left = `${CssStartLeft}px`;
@@ -46,7 +54,7 @@ let Animator = function () {
             }
         })();
 
-        function height() {
+        const height = function () {
             currHeight += frameStep;
             if (currHeight + CssStartTop >= documentHeight) grow();
             else if (currHeight < modal.scrollHeight && currHeight < modalMaxHeight) {
@@ -56,9 +64,9 @@ let Animator = function () {
                 modal.style.height = `${modal.scrollHeight <= modalMaxHeight ? modal.scrollHeight : modalMaxHeight}px`;
                 move();
             }
-        }
+        };
 
-        function grow() {
+        const grow = function () {
             currTop -= frameStep;
             currHeight += frameStep;
             if (currHeight < modal.scrollHeight && currHeight < modalMaxHeight) {
@@ -69,9 +77,9 @@ let Animator = function () {
                 modal.style.height = `${modal.scrollHeight <= modalMaxHeight ? modal.scrollHeight : modalMaxHeight}px`;
                 move();
             }
-        }
+        };
 
-        function move() {
+        const move = function () {
             currHeight = parseFloat(modal.style.height);
             const targetTop = (documentHeight - currHeight) / 2;
             (function up() {
@@ -82,10 +90,9 @@ let Animator = function () {
                 } else modal.style.top = `${targetTop}px`;
             })();
         }
-    }
+    };
 
-    function hide(modal) {
-        // if(!modal) return;
+    const hide = function (modal) {
         setAnchor(modal.id);
         let currWidth = modal.offsetWidth;
         let currHeight = modal.offsetHeight;
@@ -102,7 +109,7 @@ let Animator = function () {
             }
         })();
 
-        function shrink() {
+        const shrink = function () {
             currHeight -= frameStep;
             currTop += (frameStep / 2);
             if (currHeight >= 0) {
@@ -114,9 +121,9 @@ let Animator = function () {
                 modal.style.top = `${CssStartTop}px`;
                 width();
             }
-        }
+        };
 
-        function width() {
+        const width = function () {
             modal.style.borderBottom = "none";
             (function short() {
                 currWidth -= frameStep;
@@ -126,12 +133,15 @@ let Animator = function () {
                 } else {
                     modal.style.width = "0px";
                     modal.style.border = "none";
+                    markMenu(modal.id, false);
                 }
             })();
         }
-    }
+    };
 
-    function swap(flip, flop) {
+    const swap = function (flip, flop) {
+        markMenu(flip.id, false);
+        markMenu(flop.id, true);
         flop.style.left = flip.style.left;
         flop.style.top = flip.style.top;
         flop.style.width = flip.style.width;
@@ -147,9 +157,8 @@ let Animator = function () {
         let currHeight = flop.offsetHeight;
         let currTop = flop.offsetTop;
         const adjStep = targetHeight > currHeight ? frameStep : -frameStep;
-        adjust();
 
-        function adjust() {
+        (function adjust() {
             currHeight += adjStep;
             currTop -= adjStep / 2;
             if (0 < adjStep && currHeight <= targetHeight || 0 > adjStep && currHeight >= targetHeight) {
@@ -160,8 +169,8 @@ let Animator = function () {
                 flop.style.height = `${targetHeight}px`;
                 flop.style.top = `${currTop + targetHeight - currHeight}px`;
             }
-        }
-    }
+        })();
+    };
 
     return {
         show: show,
@@ -180,17 +189,13 @@ const Mutagen = function () {
         e.className = e.className.replace(/\bno-js\b/g, "");
     });
 
-    window.onhashchange = mutate;
-    window.onkeyup = logger;
-    window.onhashchange(null);
-
-    function logger(e) {
+    const logger = function (e) {
         if (e.key === "Escape") window.location.hash = '';
         else if (e.key === ":") (function () {
         })(); //TODO: Add vim shortcuts. ;]
-    }
+    };
 
-    function mutate() {
+    const mutate = function () {
         const target = document.querySelector(":target");
         //TODO: setMeta(target);
         setState(target);
@@ -198,16 +203,22 @@ const Mutagen = function () {
         else if (currModal && !prevModal) animator.show(currModal);
         else if (currModal !== prevModal) animator.swap(prevModal, currModal);
         prevModal = currModal;
-    }
+    };
 
-    function setState(target) {
+    const setState = function (target) {
         currModal = target ? target.closest(".modal") : null;
-
         document.querySelectorAll(".focused").forEach(function (e) {
             e.className = e.className.replace(/\bfocused\b/g, "");
         });
         if (target) target.className += (target === currModal) ? '' : "\bfocused";
-    }
+    };
+
+    // Listeners
+    window.onhashchange = mutate;
+    window.onkeyup = logger;
+
+    // Triggers
+    window.onhashchange(null);
 };
 
 window.onload = () => Mutagen();
