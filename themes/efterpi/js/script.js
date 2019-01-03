@@ -5,6 +5,7 @@ const Animator = function () {
 
     const CssModalMaxHeight = getComputedStyle(document.body).getPropertyValue('--modal-max-height').trim().slice(0, -1);
     const CssModalWidth = getComputedStyle(document.body).getPropertyValue('--modal-width').trim().slice(0, -1);
+    const CssProjHeight = getComputedStyle(document.body).getPropertyValue('--proj-page-list-height').trim();
     let CssStartLeft = null;
     let CssStartTop = null;
 
@@ -25,7 +26,6 @@ const Animator = function () {
     };
 
     const markMenu = function (mID, current) {
-        console.log(`#menu${mID}`);
         const navItem = document.querySelector(`#menu${mID}`);
         if (current) navItem.className += " current";
         else navItem.className = navItem.className.replace(/\bcurrent\b/g, "");
@@ -87,7 +87,10 @@ const Animator = function () {
                 if (currTop > targetTop) {
                     setTimeout(up, timeStep);
                     modal.style.top = `${currTop}px`;
-                } else modal.style.top = `${targetTop}px`;
+                } else {
+                    modal.style.top = `${targetTop}px`;
+                    modal.style.overflowY = "auto";
+                }
             })();
         }
     };
@@ -97,6 +100,7 @@ const Animator = function () {
         let currWidth = modal.offsetWidth;
         let currHeight = modal.offsetHeight;
         let currTop = modal.offsetTop;
+        modal.style.overflowY = "hidden";
 
         (function move() {
             currTop += frameStep;
@@ -142,6 +146,8 @@ const Animator = function () {
     const swap = function (flip, flop) {
         markMenu(flip.id, false);
         markMenu(flop.id, true);
+        setLimits();
+        flip.style.overflowY = "hidden";
         flop.style.left = flip.style.left;
         flop.style.top = flip.style.top;
         flop.style.width = flip.style.width;
@@ -153,9 +159,12 @@ const Animator = function () {
         flip.style.height = "0px";
         flip.style.border = "none";
 
-        setLimits();
-        let currHeight = flop.offsetHeight;
-        let currTop = flop.offsetTop;
+        adapt(flop, targetHeight);
+    };
+
+    const adapt = function (modal, targetHeight) {
+        let currHeight = modal.offsetHeight;
+        let currTop = modal.offsetTop;
         const adjStep = targetHeight > currHeight ? frameStep : -frameStep;
 
         (function adjust() {
@@ -163,19 +172,65 @@ const Animator = function () {
             currTop -= adjStep / 2;
             if (0 < adjStep && currHeight <= targetHeight || 0 > adjStep && currHeight >= targetHeight) {
                 setTimeout(adjust, timeStep);
-                flop.style.height = `${currHeight}px`;
-                flop.style.top = `${currTop}px`
+                modal.style.height = `${currHeight}px`;
+                modal.style.top = `${currTop}px`
             } else {
-                flop.style.height = `${targetHeight}px`;
-                flop.style.top = `${currTop + targetHeight - currHeight}px`;
+                modal.style.height = `${targetHeight}px`;
+                modal.style.top = `${currTop + targetHeight - currHeight}px`;
+                modal.style.overflowY = "auto";
             }
         })();
+    };
+
+    const spot = function (target) {
+        if (target && !target.matches(".modal")) {
+            const project = target.closest(".mdl-project");
+            project.style.border = "none";
+            document.querySelectorAll(".mdl-project").forEach(function (e) {
+                if (e !== project) e.style.display = 'none';
+                else {
+                    e.querySelector(".proj-page").style.height = "auto";
+                    e.querySelector(".expand").style.display = "none";
+                }
+            });
+            setLimits();
+            const modal = project.closest(".modal");
+            btnSet(modal);
+            const scrollHeight = project.scrollHeight + modal.querySelector(".mdl-head").scrollHeight;
+            const targetHeight = scrollHeight <= modalMaxHeight ? scrollHeight : modalMaxHeight;
+            adapt(modal, targetHeight);
+        } else if (target) {
+            setLimits();
+            const targetHeight = target.scrollHeight <= modalMaxHeight ? target.scrollHeight : modalMaxHeight;
+            adapt(target, targetHeight);
+        }
+    };
+
+    const list = function () {
+        document.querySelectorAll(".mdl-project").forEach(function (e) {
+            e.style.display = "";
+            e.style.borderBottom = "1px solid white";
+            e.querySelector(".proj-page").style.height = CssProjHeight;
+            e.querySelector(".expand").style.display = "";
+        });
+        btnSet();
+    };
+
+    const btnSet = function (modal = null) {
+        const element = modal ? modal : document;
+        const id = modal ? modal.id : "";
+        element.querySelectorAll(".mdl-x > a").forEach(function (e) {
+            e.href = `#${id}`;
+            e.text = modal ? "Back [ < ]" : "Close [ x ]";
+        })
     };
 
     return {
         show: show,
         hide: hide,
         swap: swap,
+        spot: spot,
+        list: list,
     }
 };
 
@@ -184,33 +239,29 @@ const Mutagen = function () {
     const animator = Animator();
     let currModal = null;
     let prevModal = null;
+    let inside = false;
 
     document.querySelectorAll(".no-js").forEach(function (e) {
         e.className = e.className.replace(/\bno-js\b/g, "");
     });
 
     const logger = function (e) {
-        if (e.key === "Escape") window.location.hash = '';
+        if (e.key === "Escape") window.location.hash = '#';
         else if (e.key === ":") (function () {
         })(); //TODO: Add vim shortcuts. ;]
     };
 
     const mutate = function () {
         const target = document.querySelector(":target");
+        if (inside) animator.list();
+        inside = target && target.matches(".proj-page");
         //TODO: setMeta(target);
-        setState(target);
+        currModal = target ? target.closest(".modal") : null;
         if (!currModal && prevModal) animator.hide(prevModal);
         else if (currModal && !prevModal) animator.show(currModal);
         else if (currModal !== prevModal) animator.swap(prevModal, currModal);
+        else animator.spot(target);
         prevModal = currModal;
-    };
-
-    const setState = function (target) {
-        currModal = target ? target.closest(".modal") : null;
-        document.querySelectorAll(".focused").forEach(function (e) {
-            e.className = e.className.replace(/\bfocused\b/g, "");
-        });
-        if (target) target.className += (target === currModal) ? '' : "\bfocused";
     };
 
     // Listeners
