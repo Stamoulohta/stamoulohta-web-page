@@ -7,6 +7,7 @@
     --background-color:#05AFDF;
     --tag-color:#F8E71C;
     --share-bg-color:#0065DA;
+    --input-color: #5FF000;
     --footer-height:1.2rem;
     --nav-item-width: 15rem;
     --proj-page-list-height: 15rem;
@@ -69,7 +70,11 @@ a:active {
 }
 
 .blu { /* TODO: set class at proj-sh */
-    background-color: blue;
+    background-color: var(--share-bg-color);
+}
+
+.brd {
+    border: 1px solid white;
 }
 
 /** HEADER **/
@@ -290,7 +295,7 @@ h1#description:before {
 }
 
 .mdl-project {
-    border-bottom: solid white 1px;
+    border-bottom: 1px solid white;
 }
 
 .proj-page {
@@ -352,7 +357,7 @@ h1#description:before {
 
 .mdl-thesis {
     font-size: 1.4rem;
-    margin: 0 6rem;
+    margin: 3rem 6rem;
 }
 
 .mdl-thesis p{
@@ -398,6 +403,51 @@ h1#description:before {
 
 .proj-sr:first-of-type:before {
     content: "Share: ";
+}
+
+/** CONTACT **/
+
+#input-window {
+    position: relative;
+    box-sizing: border-box;
+    background-color: white;
+    color: black;
+    border-top: 1px solid white;
+    border-right: 1px solid white;
+    border-left: 1px solid white;
+}
+
+#input-window:after {
+    content: " ";
+    position: absolute;
+    z-index: -1;
+    top: 1.5rem;
+    left: -1.5rem;
+    right: 1.5rem;
+    bottom: -1.5rem;
+    border: 1px solid white;
+}
+
+#sender {
+    height: 1.5rem;
+    font-size: 1.2rem;
+    margin-right: 1rem;
+    float: right;
+}
+
+textarea {
+    width: 100%;
+    height: 30rem;
+    resize: none;
+    padding: 2rem;
+    color: var(--input-color);
+    border: none;
+    outline: none;
+}
+
+#send {
+    margin-top: 1.5rem;
+    width: 16rem;
 }
 
 /*** CURSOR ***/

@@ -2,7 +2,7 @@ vim: ts=2:sw=2:expandtab:fileencoding=utf-8
 
 category: page
 title: Contact
-subtitle: drop me a line
+subtitle: Want to send a message?
 platform: [g.a.stamoulis@gmail.com]
 
 language: en-US
@@ -28,6 +28,9 @@ metadata:
 #  'twitter:image' : https://farm6.staticflickr.com/5510/14338202952_93595258ff_z.jpg
 
 form:
+  submit: Send message [ > ]
+  placeholder: Type your message here
+
   name: contact
   fields:
     - email: message
