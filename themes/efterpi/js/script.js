@@ -176,7 +176,7 @@ const Animator = function () {
                 modal.style.top = `${currTop}px`
             } else {
                 modal.style.height = `${targetHeight}px`;
-                modal.style.top = `${currTop + targetHeight - currHeight}px`;
+                modal.style.top = `${(documentHeight - targetHeight) / 2}px`;
                 modal.style.overflowY = "auto";
             }
         })();
@@ -195,6 +195,7 @@ const Animator = function () {
             });
             setLimits();
             const modal = project.closest(".modal");
+            modal.scrollTop = 0;
             btnSet(modal);
             const scrollHeight = project.scrollHeight + modal.querySelector(".mdl-head").scrollHeight;
             const targetHeight = scrollHeight <= modalMaxHeight ? scrollHeight : modalMaxHeight;
