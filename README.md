@@ -22,3 +22,11 @@ git clone origin [grav-root/user]
 ## License 
 
 * TODO
+
+## TODO
+
+* Contact
+* Content
+* Upload
+* Filters
+* Meta Mutate
