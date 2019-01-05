@@ -1,3 +1,57 @@
+const Validator = function () {
+    const regex = /\+?[\d .-]{11,}|(?:[a-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[a-z0-9!#$%&'*+/=?^_`{|}~-]+)*|"(?:[\x01-\x08\x0b\x0c\x0e-\x1f\x21\x23-\x5b\x5d-\x7f]|\\[\x01-\x09\x0b\x0c\x0e-\x7f])*")@(?:(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z0-9](?:[a-z0-9-]*[a-z0-9])?|\[(?:(?:(2(5[0-5]|[0-4][0-9])|1[0-9][0-9]|[1-9]?[0-9]))\.){3}(?:(2(5[0-5]|[0-4][0-9])|1[0-9][0-9]|[1-9]?[0-9])|[a-z0-9-]*[a-z0-9]:(?:[\x01-\x08\x0b\x0c\x0e-\x1f\x21-\x5a\x53-\x7f]|\\[\x01-\x09\x0b\x0c\x0e-\x7f])+)\])/;
+    const textarea = document.getElementById("message");
+    const result = document.getElementById("result");
+    const address = document.getElementById("sender");
+    const submit = document.getElementById("send");
+    const anchor = submit.querySelector("a");
+    let send = false;
+    let contact = null;
+    let current = null;
+
+    const showResult = function () {
+        textarea.style.display = "none";
+        result.style.display = "block";
+        anchor.innerText = "Reset [ < ]";
+        send = true;
+    };
+
+    const reset = function () {
+        result.style.display = "none";
+        textarea.value = "";
+        address.textContent = "< null >";
+        textarea.style.display = "block";
+        anchor.innerText = "Send message [ > ]";
+        send = false;
+    };
+
+    textarea.onkeyup = function () {
+        current = textarea.value.match(regex);
+
+        if (current !== contact) {
+            contact = current;
+            address.textContent = `< ${contact ? contact[0] : "null"} >`;
+        }
+    };
+
+    submit.onclick = function (e) {
+        e.preventDefault();
+        if (send) return reset();
+        if (!contact) address.innerHTML = "<span class='red' >Please provide a contact.</span>";
+        else fetch(anchor.href, {
+            method: "POST",
+            body: JSON.stringify({message: textarea.value, sender: contact[0]}),
+            headers: {
+                'Content-Type': 'application/json'
+            }
+        })
+            .then(response => response.json())
+            .then(json => result.innerHTML = json.success ? "<h5 class='yel'>Your message has been send</h5>" : "<h5 class='red'>Message could not be send</h5>")
+            .catch(error => result.innerHTML = `<h5 class='red'>${error}</h5>`)
+            .finally(showResult);
+    }
+};
+
 const Animator = function () {
 
     const timeStep = 1;     // milliseconds
@@ -237,6 +291,7 @@ const Animator = function () {
 
 const Mutagen = function () {
 
+    Validator();
     const animator = Animator();
     let currModal = null;
     let prevModal = null;
@@ -273,5 +328,5 @@ const Mutagen = function () {
     window.onhashchange(null);
 };
 
-window.onload = () => Mutagen();
+window.onload = Mutagen;
 

@@ -26,6 +26,7 @@ git clone origin [grav-root/user]
 ## TODO
 
 * Contact
+* Analytics
 * Content
 * Upload
 * Filters

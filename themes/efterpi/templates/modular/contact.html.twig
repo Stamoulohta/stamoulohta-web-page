@@ -5,16 +5,17 @@
         <h3 class="mdl-title">{{ page.title }}</h3>
         <h5 class="mdl-subtitle">{{ page.header.subtitle }}</h5>
         {% for platform in page.header.platform %}
-            <h5 class="mdl-info mdl-platform">{{ platform }}</h5>
+            <h5 class="mdl-info mdl-platform">{{ platform|safe_email }}</h5>
         {% endfor %}
         <div class="mdl-thesis">
             <div id="input-window">
                 <address id="sender">< null ></address>
                 <textarea name="message" id="message" class="blk"
                           placeholder="{{ page.header.form.placeholder }}"></textarea>
+                <div id="result"></div>
             </div>
             <div id="send" class="btn blu" onclick="alert('click')">
-                <a href="mail.php">{{ page.header.form.submit }}</a>
+                <a href="sendmail.json">{{ page.header.form.submit }}</a>
             </div>
         </div><!-- .mdl-thesis -->
     </div><!-- .mdl-content -->

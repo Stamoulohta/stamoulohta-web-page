@@ -3,7 +3,8 @@
 *.swo
 *.bak
 /data
-/plugins
+/plugins/*
+!/plugins/sendmail
 /themes/antimatter
 stamoulohta_*.png
 
