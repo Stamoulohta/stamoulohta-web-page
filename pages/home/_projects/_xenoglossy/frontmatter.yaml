@@ -1,0 +1,33 @@
+vim: ts=2:sw=2:expandtab:fileencoding=utf-8
+
+published: false
+
+category: project
+title: Xenoglossy
+subtitle: translate your wordpress site
+
+proglang: [php, js, html, css]
+platform: [wp]
+
+link:
+  github: https://github.com/Stamoulohta/xenoglossy
+
+share:
+  fb: https://www.facebook.com/sharer/sharer.php?u=http%3A//stamoulohta.moc/%23_xenoglossy
+  tw: https://twitter.com/home?status=http%3A//stamoulohta.moc/%23_xenoglossy
+  li: https://www.linkedin.com/shareArticle?mini=true&url=http%3A//stamoulohta.moc/%23_xenoglossy&title=Xenoglossy&summary=Translation%20plugin%20for%20Wordpress
+  gp: https://plus.google.com/share?url=http%3A//stamoulohta.moc/%23_xenoglossy
+
+metadata:
+  description: Xenoglossy Wordpress plugin
+  keywords:   : wp, plugin, translate, mlwp, multi, language
+
+  #facebook meta
+  og:title: Xenoglossy
+  og:url: http://stamoulohta.com/#_xenoglossy
+  og:image: http://stamoulogta.com/user/themes/efterpi/images/logo.svg
+
+  #twitter meta
+  twitter:title: Xenoglossy
+  twitter:description: Translation plugin for Wordpress
+  twitter:image: http://stamoulogta.com/user/themes/efterpi/images/logo.svg

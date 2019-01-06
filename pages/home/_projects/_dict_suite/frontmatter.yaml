@@ -1,0 +1,32 @@
+vim: ts=2:sw=2:expandtab:fileencoding=utf-8
+
+category: project
+title: Dictionary Suite
+subtitle: word-list generation scripts focused on the Greek language
+
+proglang: [python]
+platform: [pc]
+
+link:
+  github: https://github.com/Stamoulohta/dict-suite
+
+share:
+  fb: https://www.facebook.com/sharer/sharer.php?u=http%3A//stamoulohta.moc/%23_dict_suite
+  tw: https://twitter.com/home?status=http%3A//stamoulohta.moc/%23_dict_suite
+  li: https://www.linkedin.com/shareArticle?mini=true&url=http%3A//stamoulohta.moc/%23_dict_suite&title=Dictionary%20Suite&summary=word-list%20generation%20scripts%20focused%20on%20the%20Greek%20language
+  gp: https://plus.google.com/share?url=http%3A//stamoulohta.moc/%23_dict_suite
+
+metadata:
+  description: Word-list generation scripts focused on the Greek language.
+  keywords: greek, dictionary, script, crack, password, word-list, numbers, phone, brute, force
+
+  #facebook meta
+  og:title: Dictionary Suite
+  og:url: http://stamoulohta.com/#_dict_suite
+  og:image: http://stamoulogta.com/user/themes/efterpi/images/logo.svg
+
+  #twitter meta
+  twitter:title: Dictionary Suite
+  twitter:description: Word-list generation scripts focused on the Greek language
+  twitter:image: http://stamoulogta.com/user/themes/efterpi/images/logo.svg
+

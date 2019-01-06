@@ -1,0 +1,31 @@
+vim: ts=2:sw=2:expandtab:fileencoding=utf-8
+
+category: project
+title: Under Construction
+subtitle: break your site in privacy
+
+proglang: [php, js, html, css]
+platform: [wp]
+
+link:
+  bitbucket: https://bitbucket.org/stamoulohta/under-construction
+
+share:
+  fb: https://www.facebook.com/sharer/sharer.php?u=http%3A//stamoulohta.moc/%23_under_construction
+  tw: https://twitter.com/home?status=http%3A//stamoulohta.moc/%23_under_construction
+  li: https://www.linkedin.com/shareArticle?mini=true&url=http%3A//stamoulohta.moc/%23_under_construction&title=Under%20Construction&summary=Temporary%20facade%20page%20for%20working%20on%20your%20wp%20site%20in%20the%20background
+  gp: https://plus.google.com/share?url=http%3A//stamoulohta.moc/%23_under_construction
+
+metadata:
+  description: Under Construction Wordpress plugin
+  keywords:   : wp, plugin, temp, temporary, under construction, comming soon, soon, temporary page, temp page
+
+  #facebook meta
+  og:title: Under Construction
+  og:url: http://stamoulohta.com/#_under_construction
+  og:image: http://stamoulogta.com/user/themes/efterpi/images/logo.svg
+
+  #twitter meta
+  twitter:title: Under Construction
+  twitter:description: Temporary facade page for working on your wp site in the background
+  twitter:image: http://stamoulogta.com/user/themes/efterpi/images/logo.svg

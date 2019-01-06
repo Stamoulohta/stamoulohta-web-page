@@ -1,6 +1,5 @@
 vim: ts=2:sw=2:expandtab:fileencoding=utf-8
 
-category: page
 title: Contact
 subtitle: Want to send a message?
 platform: [g.a.stamoulis@gmail.com]
@@ -8,45 +7,27 @@ platform: [g.a.stamoulis@gmail.com]
 language: en-US
 never_cache_twig: true
 
-metadata:
-  generator: 'Grav'
-  description: 'Stamoulohta Contact Page'
-  keywords: 'stamoulohta, contact, email, phone, address, stamoulis'
-  author: 'George Stamoulis'
-  #facebook meta
-  'og:title': 'Contact Stamoulohta'
-  'og:type': 'article'
-  'og:url': http://stamoulohta.com/#_contact
-  #  'og:image': http://stamoulogta.com/the_image.jpg
-
-  #  'fb:app_id': todo
-  #twitter meta
-  'twitter:card': summary
-  #  'twitter:site' : @flickr
-  'twitter:title': Contact
-  'twitter:description': Contact Stamoulohta, application developer based in Greece
-#  'twitter:image' : https://farm6.staticflickr.com/5510/14338202952_93595258ff_z.jpg
-
 form:
   submit: Send message [ > ]
-  placeholder: Type your message here
+  placeholder: type your message here_
 
-  name: contact
-  fields:
-    - email: message
-      label: Want to send a message?
-      placeholder: type your message here_
-      type: textarea
-      validate:
-        required: true
-  buttons:
-    - type: submit
-      value: Send message >
-  process:
-    - email:
-        from: "{{ config.email.from }}"
-        to: "{{ config.email.to }}"
-        subject: "[Stamoulohta] Message"
-        body: "{{ form.value.message }}"
-    - message: Message send
-    - display: thankyou
+share:
+  fb: https://www.facebook.com/sharer/sharer.php?u=http%3A//stamoulohta.com/%23_contact
+  tw: https://twitter.com/home?status=http%3A//stamoulohta.com/%23_contact
+  li: https://www.linkedin.com/shareArticle?mini=true&url=http%3A//stamoulohta.com/%23_contact&title=Contact%20Stamoulohta&summary=Drop%20me%20a%20line
+  gp: https://plus.google.com/share?url=http%3A//stamoulohta.com/%23_contact
+
+metadata:
+  description: Stamoulohta Contact Page
+  keywords: contact, email, phone, address
+
+  #facebook meta
+  og:title: Contact Stamoulohta
+  og:url: http://stamoulohta.com/#_contact
+  og:image: http://stamoulogta.com/user/themes/efterpi/images/logo.svg
+
+  #twitter meta
+  twitter:title: Contact
+  twitter:description: Contact Stamoulohta, application developer based in Greece
+  twitter:image: http://stamoulogta.com/user/themes/efterpi/images/logo.svg
+

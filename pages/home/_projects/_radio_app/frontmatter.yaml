@@ -1,0 +1,29 @@
+vim: ts=2:sw=2:expandtab:fileencoding=utf-8
+
+published: false
+
+title: aFanDub
+taxonomy:
+  category: project
+  language: [java, xml]
+  tag: [android, app, mobile]
+markdown:
+  extra: false
+metadata:
+  generator: 'Grav'
+  description: 'Android application for listening and interacting with the www.afandubradio.com internet radio.'
+  keywords: 'application, app, mobile, android, radio, afandub, podcast, java, xml'
+  author: 'George Stamoulis'
+  #facebook meta
+  'og:title': 'aFanDubRadio'
+  'og:type': 'article'
+  'og:url': http://stamoulohta.com/projects/afandub_radio
+  #'og:image': http://stamoulogta.com/the_image.jpg
+  #'fb:app_id': 2043779845891642
+  #twitter meta
+  'twitter:card': summary
+  'twitter:site': @stamoulohta
+  'twitter:creator': @stamoulohta
+  'twitter:title': aFunDub Radio
+  'twitter:description': An android application for listening and interacting with aFanDub Radio.
+  #'twitter:image' : http://stamoulohta.com/the_image.jpg

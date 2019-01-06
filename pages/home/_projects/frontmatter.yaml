@@ -1,10 +1,32 @@
 vim: ts=2:sw=2:expandtab:fileencoding=utf-8
-onepage_menu: true
+
 title: Projects
+
 never_cache_twig: true
+
 content:
   items: '@self.modular'
   pagination: false
   order:
     by: date
     dir: desc
+
+share:
+  fb: https://www.facebook.com/sharer/sharer.php?u=http%3A//stamoulohta.com/%23_projects
+  tw: https://twitter.com/home?status=http%3A//stamoulohta.com/%23_projects
+  li: https://www.linkedin.com/shareArticle?mini=true&url=http%3A//stamoulohta.com/%23_projects&title=Projects%20Stamoulohta&summary=Showcasing%20software%20projects
+  gp: https://plus.google.com/share?url=http%3A//stamoulohta.com/%23_projects
+
+metadata:
+  description: Stamoulohta Software Projects
+  keywords: projects, showcase, experience
+
+  #facebook meta
+  'og:title': Stamoulohta's Projects
+  'og:url': http://stamoulohta.com/#_porjects
+  'og:image': http://stamoulogta.com/user/themes/efterpi/images/logo.svg
+
+  #twitter meta
+  'twitter:title': Projects
+  'twitter:description': Stamoulohta's projects showcase
+  'twitter:image': http://stamoulogta.com/user/themes/efterpi/images/logo.svg

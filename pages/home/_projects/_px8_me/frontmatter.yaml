@@ -1,5 +1,7 @@
 vim: ts=2:sw=2:expandtab:fileencoding=utf-8
 
+published: false
+
 category: project
 title: Pixel8.me
 subtitle: online image creation application

@@ -1,2 +1,33 @@
+vim: ts=2:sw=2:expandtab:fileencoding=utf-8
 
+category: project
+title: Be a Douchebag
+subtitle: and get kicked out of bars
+
+proglang: [java, xml]
+platform: [android]
+
+link:
+  github: https://github.com/Stamoulohta/Douchebag
+  google play: https://play.google.com/store/apps/details?id=com.stamoulohta.douchebag
+
+share:
+  fb: https://www.facebook.com/sharer/sharer.php?u=http%3A//stamoulohta.moc/%23_be_a_douchebag
+  tw: https://twitter.com/home?status=http%3A//stamoulohta.moc/%23_be_a_douchebag
+  li: https://www.linkedin.com/shareArticle?mini=true&url=http%3A//stamoulohta.moc/%23_be_a_douchebag&title=Be%20A%20Douchebag&summary=Get%20kicked%20out%20of%20bars
+  gp: https://plus.google.com/share?url=http%3A//stamoulohta.moc/%23_be_a_douchebag
+
+metadata:
+  description: Android strobe application
+  keywords: douchebag, android, strobe, mobile
+
+  #facebook meta
+  og:title: Be a Douchebag
+  og:url: http://stamoulohta.com/#_be_a_douchebag
+  og:image: http://stamoulogta.com/user/themes/efterpi/images/logo.svg
+
+  #twitter meta
+  twitter:title: Be a Douchebag
+  twitter:description: Android strobe application for getting kicked out of bars
+  twitter:image: http://stamoulogta.com/user/themes/efterpi/images/logo.svg
 

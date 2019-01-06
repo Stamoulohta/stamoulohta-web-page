@@ -1,18 +1,21 @@
 vim: set ts=2 sw=2 expandtab fileencoding=utf-8:
 
+language: en
+
 title: Stamoulohta
+
 author:
   name: George Stamoulis
-  email: 'g.a.stamoulis@gmail.com'
-metadata:
-  description: 'Stamoulohta is where I showcase my projects.'
+  email: g.a.stamoulis@gmail.com
+
 taxonomies: [category, platform, proglang]
-summary:
-  enabled: true
-  format: short
-  delimeter: ===
-  size: 300
 
-
-
-
+metadata:
+  generator: Grav
+  description: Stamoulohta, best Greek developer's personal web page.
+  keywords: stamoulohta, stamoulis, developer, greece, software, application, programmer
+  fb:app_id: 371534563649815
+  og:type: article
+  twitter:card: summary
+  twitter:site: @stamoulohta
+  twitter:creator: @stamoulohta

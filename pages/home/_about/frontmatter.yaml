@@ -1,13 +1,28 @@
 vim: ts=2:sw=2:expandtab:fileencoding=utf-8
 
-category: page
-visible: true
-onpage_menu: true
-
 title: About me
 subtitle: George Stamoulis
 platform: [software developer]
-share: {fb: http://www.facebook.com, ig: http://www.instagram.com, tw: http://www.twitter.com}
 
-language: en-US
 never_cache_twig: true
+
+share:
+  fb: https://www.facebook.com/sharer/sharer.php?u=http%3A//stamoulohta.com/%23_about
+  tw: https://twitter.com/home?status=http%3A//stamoulohta.com/%23_about
+  li: https://www.linkedin.com/shareArticle?mini=true&url=http%3A//stamoulohta.com/%23_about&title=Stamoulohta&summary=Greece%20based%20developer
+  gp: https://plus.google.com/share?url=http%3A//stamoulohta.com/%23_about
+
+metadata:
+  description: About Stamoulohta
+  keywords: about, home
+
+  #facebook meta
+  og:title: About Stamoulohta
+  og:url: http://stamoulohta.com/#_about
+  og:image: http://stamoulogta.com/user/themes/efterpi/images/logo.svg
+
+  #twitter meta
+  twitter:title: About
+  twitter:description: About Stamoulohta, application developer based in Greece
+  twitter:image: http://stamoulogta.com/user/themes/efterpi/images/logo.svg
+
