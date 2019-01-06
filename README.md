@@ -25,7 +25,7 @@ git clone origin [grav-root/user]
 
 ## TODO
 
-* Upload
+* moc -> com
 * Filters
 * Dots
 * Meta Mutate
