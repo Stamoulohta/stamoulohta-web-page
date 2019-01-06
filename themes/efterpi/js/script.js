@@ -85,7 +85,8 @@ const Animator = function () {
         else navItem.className = navItem.className.replace(/\bcurrent\b/g, "");
     };
 
-    const show = function (modal) {
+    const show = function (modal, target) {
+        if (modal !== target) this.spot(target, false);
         markMenu(modal.id, true);
         setLimits();
         setAnchor(modal.id);
@@ -236,7 +237,7 @@ const Animator = function () {
         })();
     };
 
-    const spot = function (target) {
+    const spot = function (target, animate = true) {
         if (target && !target.matches(".modal")) {
             const project = target.closest(".mdl-project");
             project.style.border = "none";
@@ -247,10 +248,11 @@ const Animator = function () {
                     e.querySelector(".expand").style.display = "none";
                 }
             });
-            setLimits();
             const modal = project.closest(".modal");
-            modal.scrollTop = 0;
             btnSet(modal);
+            if (!animate) return;
+            setLimits();
+            modal.scrollTop = 0;
             const scrollHeight = project.scrollHeight + modal.querySelector(".mdl-head").scrollHeight;
             const targetHeight = scrollHeight <= modalMaxHeight ? scrollHeight : modalMaxHeight;
             adapt(modal, targetHeight);
@@ -314,7 +316,7 @@ const Mutagen = function () {
         //TODO: setMeta(target);
         currModal = target ? target.closest(".modal") : null;
         if (!currModal && prevModal) animator.hide(prevModal);
-        else if (currModal && !prevModal) animator.show(currModal);
+        else if (currModal && !prevModal) animator.show(currModal, target);
         else if (currModal !== prevModal) animator.swap(prevModal, currModal);
         else animator.spot(target);
         prevModal = currModal;
