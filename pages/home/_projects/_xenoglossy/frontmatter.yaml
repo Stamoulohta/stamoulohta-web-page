@@ -13,10 +13,10 @@ link:
   github: https://github.com/Stamoulohta/xenoglossy
 
 share:
-  fb: https://www.facebook.com/sharer/sharer.php?u=http%3A//stamoulohta.moc/%23_xenoglossy
-  tw: https://twitter.com/home?status=http%3A//stamoulohta.moc/%23_xenoglossy
-  li: https://www.linkedin.com/shareArticle?mini=true&url=http%3A//stamoulohta.moc/%23_xenoglossy&title=Xenoglossy&summary=Translation%20plugin%20for%20Wordpress
-  gp: https://plus.google.com/share?url=http%3A//stamoulohta.moc/%23_xenoglossy
+  fb: https://www.facebook.com/sharer/sharer.php?u=http%3A//stamoulohta.com/%23_xenoglossy
+  tw: https://twitter.com/home?status=http%3A//stamoulohta.com/%23_xenoglossy
+  li: https://www.linkedin.com/shareArticle?mini=true&url=http%3A//stamoulohta.com/%23_xenoglossy&title=Xenoglossy&summary=Translation%20plugin%20for%20Wordpress
+  gp: https://plus.google.com/share?url=http%3A//stamoulohta.com/%23_xenoglossy
 
 metadata:
   description: Xenoglossy Wordpress plugin
