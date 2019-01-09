@@ -14,8 +14,9 @@ languages:
     override_locale: true
 
 home:
+  #  alias: '/home%23_about'
   alias: '/home'
-  hide_in_urls: true
+  hide_in_urls: false
 
 pages:
   theme: efterpi

@@ -1,3 +1,7 @@
+/*eslint no-use-before-define: "error"*/
+/*eslint-env es6*/
+"use strict";
+
 const Validator = function () {
     const regex = /\+?[\d .-]{11,}|(?:[a-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[a-z0-9!#$%&'*+/=?^_`{|}~-]+)*|"(?:[\x01-\x08\x0b\x0c\x0e-\x1f\x21\x23-\x5b\x5d-\x7f]|\\[\x01-\x09\x0b\x0c\x0e-\x7f])*")@(?:(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z0-9](?:[a-z0-9-]*[a-z0-9])?|\[(?:(?:(2(5[0-5]|[0-4][0-9])|1[0-9][0-9]|[1-9]?[0-9]))\.){3}(?:(2(5[0-5]|[0-4][0-9])|1[0-9][0-9]|[1-9]?[0-9])|[a-z0-9-]*[a-z0-9]:(?:[\x01-\x08\x0b\x0c\x0e-\x1f\x21-\x5a\x53-\x7f]|\\[\x01-\x09\x0b\x0c\x0e-\x7f])+)\])/;
     const textarea = document.getElementById("message");
@@ -97,18 +101,6 @@ const Animator = function () {
         let currHeight = 0;
         let currTop = CssStartTop;
 
-        (function width() {
-            currWidth += frameStep;
-            if (currWidth < modalWidth) {
-                setTimeout(width, timeStep);
-                modal.style.width = `${currWidth}px`;
-            } else {
-                modal.style.width = `${modalWidth}px`;
-                modal.style.border = "solid white 1px";
-                height();
-            }
-        })();
-
         const height = function () {
             currHeight += frameStep;
             if (currHeight + CssStartTop >= documentHeight) grow();
@@ -147,7 +139,19 @@ const Animator = function () {
                     modal.style.overflowY = "auto";
                 }
             })();
-        }
+        };
+
+        (function width() {
+            currWidth += frameStep;
+            if (currWidth < modalWidth) {
+                setTimeout(width, timeStep);
+                modal.style.width = `${currWidth}px`;
+            } else {
+                modal.style.width = `${modalWidth}px`;
+                modal.style.border = "solid white 1px";
+                height();
+            }
+        })()
     };
 
     const hide = function (modal) {
@@ -156,17 +160,6 @@ const Animator = function () {
         let currHeight = modal.offsetHeight;
         let currTop = modal.offsetTop;
         modal.style.overflowY = "hidden";
-
-        (function move() {
-            currTop += frameStep;
-            if (currTop + (currHeight / 2) <= CssStartTop) {
-                setTimeout(move, timeStep);
-                modal.style.top = `${currTop}px`;
-            } else {
-                modal.style.top = `${CssStartTop - (modal.offsetHeight / 2)}px`;
-                shrink();
-            }
-        })();
 
         const shrink = function () {
             currHeight -= frameStep;
@@ -195,26 +188,27 @@ const Animator = function () {
                     markMenu(modal.id, false);
                 }
             })();
-        }
+        };
+
+        (function move() {
+            currTop += frameStep;
+            if (currTop + (currHeight / 2) <= CssStartTop) {
+                setTimeout(move, timeStep);
+                modal.style.top = `${currTop}px`;
+            } else {
+                modal.style.top = `${CssStartTop - (modal.offsetHeight / 2)}px`;
+                shrink();
+            }
+        })()
     };
 
-    const swap = function (flip, flop) {
-        markMenu(flip.id, false);
-        markMenu(flop.id, true);
-        setLimits();
-        flip.style.overflowY = "hidden";
-        flop.style.left = flip.style.left;
-        flop.style.top = flip.style.top;
-        flop.style.width = flip.style.width;
-        const targetHeight = flop.scrollHeight <= modalMaxHeight ? flop.scrollHeight : modalMaxHeight;
-        flop.style.height = flip.style.height;
-        flop.style.border = flip.style.border;
-
-        flip.style.width = "0px";
-        flip.style.height = "0px";
-        flip.style.border = "none";
-
-        adapt(flop, targetHeight);
+    const btnSet = function (modal = null) {
+        const element = modal ? modal : document;
+        const id = modal ? modal.id : "";
+        element.querySelectorAll(".mdl-x > a").forEach(function (e) {
+            e.href = `#${id}`;
+            e.text = modal ? "Back [ < ]" : "Close [ x ]";
+        })
     };
 
     const adapt = function (modal, targetHeight) {
@@ -235,6 +229,25 @@ const Animator = function () {
                 modal.style.overflowY = "auto";
             }
         })();
+    };
+
+    const swap = function (flip, flop) {
+        markMenu(flip.id, false);
+        markMenu(flop.id, true);
+        setLimits();
+        flip.style.overflowY = "hidden";
+        flop.style.left = flip.style.left;
+        flop.style.top = flip.style.top;
+        flop.style.width = flip.style.width;
+        const targetHeight = flop.scrollHeight <= modalMaxHeight ? flop.scrollHeight : modalMaxHeight;
+        flop.style.height = flip.style.height;
+        flop.style.border = flip.style.border;
+
+        flip.style.width = "0px";
+        flip.style.height = "0px";
+        flip.style.border = "none";
+
+        adapt(flop, targetHeight);
     };
 
     const spot = function (target, animate = true) {
@@ -271,15 +284,6 @@ const Animator = function () {
             e.querySelector(".expand").style.display = "";
         });
         btnSet();
-    };
-
-    const btnSet = function (modal = null) {
-        const element = modal ? modal : document;
-        const id = modal ? modal.id : "";
-        element.querySelectorAll(".mdl-x > a").forEach(function (e) {
-            e.href = `#${id}`;
-            e.text = modal ? "Back [ < ]" : "Close [ x ]";
-        })
     };
 
     return {
