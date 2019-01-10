@@ -331,7 +331,8 @@ const Mutagen = function () {
     window.onkeyup = logger;
 
     // Triggers
-    window.onhashchange(null);
+    if (window.location.hash) window.onhashchange(null);
+    else window.location.hash = '#_about';
 };
 
 window.onload = Mutagen;
