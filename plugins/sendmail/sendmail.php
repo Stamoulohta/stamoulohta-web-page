@@ -34,6 +34,7 @@ class SendmailPlugin extends Plugin
     public function sendmail()
     {
         $input = json_decode(file_get_contents('php://input'), true);
+        if (empty($input['sender'])) return false;
         $header = $this->grav['page']->header();
         $subject = isset($header->subject) ? $header->subject : "Mail from {$this->grav['uri']->host()}";
         $receiver = isset($header->receiver) ? $header->receiver : "g.a.stamoulis@gmail.com";
