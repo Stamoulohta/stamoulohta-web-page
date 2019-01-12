@@ -1,11 +1,12 @@
 vim: ts=2:sw=2:expandtab:fileencoding=utf-8
 
-category: project
 title: Be a Douchebag
 subtitle: and get kicked out of bars
 
-proglang: [java, xml]
-platform: [android]
+taxonomy:
+  category: project
+  platform: [android]
+  proglang: [java, xml]
 
 link:
   github: https://github.com/Stamoulohta/Douchebag

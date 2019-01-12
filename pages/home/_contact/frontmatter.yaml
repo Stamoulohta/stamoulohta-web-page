@@ -2,7 +2,10 @@ vim: ts=2:sw=2:expandtab:fileencoding=utf-8
 
 title: Contact
 subtitle: Want to send a message?
-platform: [g.a.stamoulis@gmail.com]
+info: [g.a.stamoulis@gmail.com]
+
+taxonomy:
+  category: contact
 
 language: en-US
 never_cache_twig: true

@@ -1,11 +1,12 @@
 vim: ts=2:sw=2:expandtab:fileencoding=utf-8
 
-category: project
 title: Dictionary Suite
 subtitle: word-list generation scripts focused on the Greek language
 
-proglang: [python]
-platform: [pc]
+taxonomy:
+  category: project
+  platform: [pc]
+  proglang: [python]
 
 link:
   github: https://github.com/Stamoulohta/dict-suite

@@ -1,11 +1,12 @@
 vim: ts=2:sw=2:expandtab:fileencoding=utf-8
 
-category: project
 title: Under Construction
 subtitle: break your site in privacy
 
-proglang: [php, js, html, css]
-platform: [wp]
+taxonomy:
+  category: project
+  platform: [wp]
+  proglang: [php, js, html, css]
 
 link:
   bitbucket: https://bitbucket.org/stamoulohta/under-construction

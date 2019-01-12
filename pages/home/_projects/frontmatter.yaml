@@ -2,6 +2,9 @@ vim: ts=2:sw=2:expandtab:fileencoding=utf-8
 
 title: Projects
 
+taxonomy:
+  category: list
+
 never_cache_twig: true
 
 content:

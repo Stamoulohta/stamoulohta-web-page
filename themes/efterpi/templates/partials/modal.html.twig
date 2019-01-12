@@ -2,6 +2,9 @@
     <div id="{{ page.slug }}" class="modal no-js">
         <div class="fixed-top">
             <div class="mdl-head"></div>
+            {% if 'list' in page.taxonomy.category %}
+                {% include 'partials/filter.html.twig' %}
+            {% endif %}
             <div class="btn blk mdl-x"><a href="#">{{ "Close [ x ]"|e }}</a></div>
         </div><!-- .fixed-top -->
         {% block modal_content %}{% endblock %}

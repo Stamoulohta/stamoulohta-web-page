@@ -121,6 +121,8 @@ h1 {
     display: inline-block;
     height: 35rem;
     width: auto;
+    /*height: 45vh;*/
+    /*width: auto;*/
 }
 
 #dot-l {
@@ -138,6 +140,8 @@ h1#description {
     position: relative;
     right: 28rem;
     bottom: 0.5rem;
+    /*right: 35vh;*/
+    /*bottom: 3px;*/
     font-weight: normal;
     font-size: 2.25rem;
 }
@@ -202,6 +206,10 @@ h1#description:before {
     position: absolute;
     height: 51.6rem;
     width: auto;
+    /*max-height:62vh;*/
+    /*max-width: 46vh;*/
+    /*height: auto;*/
+    /*width: 40%;*/
     bottom: 0;
     right: 0;
 }
@@ -288,6 +296,42 @@ h1#description:before {
     background-color: white;
 }
 
+.no-js .mdl-f {
+    display: none;
+}
+
+.mdl-f {
+    float: left;
+    max-width: 70%;
+    background-color: black;
+    color: lightblue;
+    display: inline-block;
+    cursor: default;
+}
+
+.mdl-f * {
+    margin: 0;
+    padding: 0;
+    list-style-type: none;
+    display: inline-block;
+    color: gray;
+}
+
+.mdl-f li {
+    cursor: pointer;
+}
+
+.mdl-f li.active {
+    color: white;
+}
+
+#operator::after {
+    content: ":";
+}
+
+#platform {
+}
+
 .mdl-x {
     position: absolute;
     text-align: center;
@@ -295,6 +339,7 @@ h1#description:before {
 }
 
 .mdl-flex {
+    clear: left;
     display: flex;
     flex-direction: column;
 }

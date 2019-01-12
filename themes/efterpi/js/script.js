@@ -254,11 +254,11 @@ const Animator = function () {
         if (target && !target.matches(".modal")) {
             const project = target.closest(".mdl-project");
             project.style.border = "none";
+            document.querySelectorAll(".list-ctl").forEach(e => e.style.display = "none");
             document.querySelectorAll(".mdl-project").forEach(function (e) {
                 if (e !== project) e.style.display = 'none';
                 else {
                     e.querySelector(".proj-page").style.height = "auto";
-                    e.querySelector(".expand").style.display = "none";
                 }
             });
             const modal = project.closest(".modal");
@@ -277,11 +277,11 @@ const Animator = function () {
     };
 
     const list = function () {
+        document.querySelectorAll(".list-ctl").forEach(e => e.style.display = "");
         document.querySelectorAll(".mdl-project").forEach(function (e) {
             e.style.display = "";
             e.style.borderBottom = "1px solid white";
             e.querySelector(".proj-page").style.height = CssProjHeight;
-            e.querySelector(".expand").style.display = "";
         });
         btnSet();
     };
@@ -303,9 +303,8 @@ const Mutagen = function () {
     let prevModal = null;
     let inside = false;
 
-    document.querySelectorAll(".no-js").forEach(function (e) {
-        e.className = e.className.replace(/\bno-js\b/g, "");
-    });
+    document.querySelectorAll(".no-js")
+        .forEach(e => e.className = e.className.replace(/\bno-js\b/g, ""));
 
     const logger = function (e) {
         if (e.key === "Escape") window.location.hash = '#';

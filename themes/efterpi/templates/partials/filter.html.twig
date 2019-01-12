@@ -1,0 +1,18 @@
+<div class="mdl-f blk btn list-ctl">
+    <menu id="operator">
+        <li class="active">[ | ]</li>
+        <li>[ & ]</li>
+        <li>[ ! ]</li>
+    </menu>
+    <menu id="proglang">
+        {% for proglang in taxonomy.getTaxonomyItemKeys('proglang') %}
+            <li>{{ proglang }}</li>
+        {% endfor %}
+    </menu>
+    <span>-</span>
+    <menu id="platform">
+        {% for platform in taxonomy.getTaxonomyItemKeys('platform') %}
+            <li>{{ platform }}</li>
+        {% endfor %}
+    </menu>
+</div>
