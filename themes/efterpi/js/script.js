@@ -23,7 +23,7 @@ const Validator = function () {
     const reset = function () {
         result.style.display = "none";
         textarea.value = "";
-        address.textContent = "< null >";
+        address.textContent = "null";
         textarea.style.display = "block";
         anchor.innerText = "Send message [ > ]";
         send = false;
@@ -34,14 +34,14 @@ const Validator = function () {
 
         if (current !== contact) {
             contact = current;
-            address.textContent = `< ${contact ? contact[0] : "null"} >`;
+            address.textContent = contact ? contact[0] : "null";
         }
     };
 
     submit.onclick = function (e) {
         e.preventDefault();
         if (send) return reset();
-        if (!contact) address.innerHTML = "<span class='red' >Please provide a contact.</span>";
+        if (!contact) address.innerHTML = "<span class='red' >Please include a way for me to contact you.</span>";
         else fetch(anchor.href, {
             method: "POST",
             body: JSON.stringify({message: textarea.value, sender: contact[0]}),
@@ -295,10 +295,27 @@ const Animator = function () {
     }
 };
 
+const Sieve = function () {
+
+    const select = function (tag) {
+        console.log(tag.target.innerText)
+    };
+
+    const filter = function (tag) {
+        console.log(tag.target.innerText)
+    };
+
+    return {
+        select: select,
+        filter: filter
+    }
+};
+
 const Mutagen = function () {
 
     Validator();
     const animator = Animator();
+    const sieve = Sieve();
     let currModal = null;
     let prevModal = null;
     let inside = false;
@@ -328,10 +345,12 @@ const Mutagen = function () {
     // Listeners
     window.onhashchange = mutate;
     window.onkeyup = logger;
+    document.querySelectorAll(".tag-menu > li").forEach(e => e.onclick = sieve.select);
+    document.querySelectorAll(".mdl-f li").forEach(e => e.onclick = sieve.filter);
 
     // Triggers
     if (window.location.hash) window.onhashchange(null);
-    else window.location.hash = '#_about';
+    else window.location.hash = "#_about";
 };
 
 window.onload = Mutagen;

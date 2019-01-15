@@ -86,6 +86,20 @@ a:active {
     color: var(--tag-color);
 }
 
+/** COMMON **/
+
+.fl-r {
+    float: right;
+}
+
+.fl-l {
+    float: left;
+}
+
+.clr {
+    clear: both;
+}
+
 /** HEADER **/
 
 #header {
@@ -301,7 +315,6 @@ h1#description:before {
 }
 
 .mdl-f {
-    float: left;
     max-width: 70%;
     background-color: black;
     color: lightblue;
@@ -329,7 +342,12 @@ h1#description:before {
     content: ":";
 }
 
-#platform {
+#operator > li::before {
+    content: '[ ';
+}
+
+#operator > li::after {
+    content: ' ]';
 }
 
 .mdl-x {
@@ -381,30 +399,33 @@ h1#description:before {
     margin: 0.2rem 0;
 }
 
-.mdl-info {
+.tag-menu {
     display: inline-block;
+    padding: 0;
     font-weight: normal;
     font-size: 1.4rem;
     margin: 0;
 }
 
-.mdl-platform {
+.tag-menu > li {
+    display: inline-block;
+    cursor: pointer;
+    list-style: none;
+}
+
+.tax-pfm {
     color: var(--tag-color);
 }
 
-.mdl-platform:before{
+.tax-pfm:before {
     content: '(';
 }
 
-.mdl-platform:after{
+.tax-pfm:after {
     content: ')';
 }
 
-.mdl-projlang {
-    float: right;
-}
-
-.mdl-projlang + .mdl-projlang:after {
+.tax-pgl + .tax-pgl:before {
     content: '|';
     margin: 0 .5em;
 }
@@ -486,7 +507,14 @@ h1#description:before {
     height: 1.5rem;
     font-size: 1.2rem;
     margin-right: 1rem;
-    float: right;
+}
+
+#sender::before {
+    content: '< ';
+}
+
+#sender::after {
+    content: ' >';
 }
 
 textarea {

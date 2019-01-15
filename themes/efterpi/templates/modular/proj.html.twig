@@ -5,13 +5,15 @@
         <div class="mdl-proj-content">
             <h3 class="mdl-title">{{ page.title }}</h3>
             <h5 class="mdl-subtitle">{{ page.header.subtitle }}</h5>
-            {% for platform in page.taxonomy.platform %}
-                <h5 class="mdl-info mdl-platform">{{ platform }}</h5>
-            {% endfor %}
-            {% for lang in page.taxonomy.proglang %}
-                <h5 class="mdl-info mdl-projlang">{{ lang }}</h5>
-            {% endfor %}
-            <div class="mdl-thesis">
+            <menu class="tag-menu">
+                {% for platform in page.taxonomy.platform %}
+                    <li class="tax-pfm">{{ platform }}</li>{% endfor %}
+            </menu>
+            <menu class="tag-menu fl-r">
+                {% for lang in page.taxonomy.proglang %}
+                    <li class="tax-pgl">{{ lang }}</li>{% endfor %}
+            </menu>
+            <div class="mdl-thesis clr">
                 {{ page.content }}
             </div>
         </div><!-- .mdl-proj-content -->
