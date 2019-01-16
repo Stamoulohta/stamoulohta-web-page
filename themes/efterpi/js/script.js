@@ -296,18 +296,60 @@ const Animator = function () {
 };
 
 const Sieve = function () {
+    let selectors = Array.from(document.querySelectorAll("menu#porglang > li.active, menu#platform > li.active"));
+    let operators = Array.from(document.querySelectorAll("menu#operator > li.active"));
+    const or = document.getElementById('|');
+    const and = document.getElementById('&');
+    const not = document.getElementById('!');
 
-    const select = function (tag) {
-        console.log(tag.target.innerText)
+    const toggleOperator = function (selector) {
+        switch (selector) {
+            case not:
+                operators.includes(not) ? deactivate(not, true) : activate(not, true);
+                return true;
+            case and:
+                if (operators.includes(selector)) return true;
+                deactivate(or, true);
+                activate(and, true);
+                return true;
+            case or :
+                if (operators.includes(selector)) return true;
+                deactivate(and, true);
+                activate(or, true);
+                return true;
+        }
+
+        return false;
     };
 
-    const filter = function (tag) {
-        console.log(tag.target.innerText)
+    const activate = function (selector, operator = false) {
+        const collection = operator ? operators : selectors;
+        selector.className = "active";
+        collection.push(selector);
+    };
+
+    const deactivate = function (selector, operator = false) {
+        const collection = operator ? operators : selectors;
+        selector.className = "";
+        const i = collection.indexOf(selector);
+        if (i !== -1) collection.splice(i, 1);
+    };
+
+    const toggle = function (selector) {
+        selectors.includes(selector) ? deactivate(selector) : activate(selector)
+    };
+
+    const select = function (tag) {
+        const selector = document.getElementById(tag.innerText);
+        if (!toggleOperator(selector)) toggle(selector);
+        console.log('operators:');
+        console.log(operators);
+        console.log('selectors:');
+        console.log(selectors);
     };
 
     return {
-        select: select,
-        filter: filter
+        select: select
     }
 };
 
@@ -329,6 +371,11 @@ const Mutagen = function () {
         })(); //TODO: Add vim shortcuts. ;]
     };
 
+    const filter = function (e) {
+        sieve.select(e.target);
+        window.onhashchange(null);
+    };
+
     const mutate = function () {
         const target = document.querySelector(":target");
         if (inside) animator.list();
@@ -345,8 +392,8 @@ const Mutagen = function () {
     // Listeners
     window.onhashchange = mutate;
     window.onkeyup = logger;
-    document.querySelectorAll(".tag-menu > li").forEach(e => e.onclick = sieve.select);
-    document.querySelectorAll(".mdl-f li").forEach(e => e.onclick = sieve.filter);
+    document.querySelectorAll(".tag-menu > li, .mdl-f li").forEach(e => e.onclick = filter);
+    // document.querySelectorAll(".mdl-f li").forEach(e => e.onclick = sieve.filter);
 
     // Triggers
     if (window.location.hash) window.onhashchange(null);

@@ -1,18 +1,18 @@
 <div class="mdl-f list-ctl blk btn fl-l">
     <menu id="operator">
-        <li class="active">|</li>
-        <li>&</li>
-        <li>!</li>
+        <li id="|" class="active">|</li>
+        <li id="&">&</li>
+        <li id="!">!</li>
     </menu>
     <menu id="proglang">
         {% for proglang in taxonomy.getTaxonomyItemKeys('proglang') %}
-            <li>{{ proglang }}</li>
+            <li id="{{ proglang }}">{{ proglang }}</li>
         {% endfor %}
     </menu>
     <span>-</span>
     <menu id="platform">
         {% for platform in taxonomy.getTaxonomyItemKeys('platform') %}
-            <li>{{ platform }}</li>
+            <li id="{{ platform }}">{{ platform }}</li>
         {% endfor %}
     </menu>
 </div>
