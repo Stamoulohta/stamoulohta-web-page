@@ -2,361 +2,390 @@
 /*eslint-env es6*/
 "use strict";
 
-const Validator = function () {
-    const regex = /\+?[\d .-]{11,}|(?:[a-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[a-z0-9!#$%&'*+/=?^_`{|}~-]+)*|"(?:[\x01-\x08\x0b\x0c\x0e-\x1f\x21\x23-\x5b\x5d-\x7f]|\\[\x01-\x09\x0b\x0c\x0e-\x7f])*")@(?:(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z0-9](?:[a-z0-9-]*[a-z0-9])?|\[(?:(?:(2(5[0-5]|[0-4][0-9])|1[0-9][0-9]|[1-9]?[0-9]))\.){3}(?:(2(5[0-5]|[0-4][0-9])|1[0-9][0-9]|[1-9]?[0-9])|[a-z0-9-]*[a-z0-9]:(?:[\x01-\x08\x0b\x0c\x0e-\x1f\x21-\x5a\x53-\x7f]|\\[\x01-\x09\x0b\x0c\x0e-\x7f])+)\])/;
-    const textarea = document.getElementById("message");
-    const result = document.getElementById("result");
-    const address = document.getElementById("sender");
-    const submit = document.getElementById("send");
-    const anchor = submit.querySelector("a");
-    let send = false;
-    let contact = null;
-    let current = null;
+const Mutagen = function () {
 
-    const showResult = function () {
-        textarea.style.display = "none";
-        result.style.display = "block";
-        anchor.innerText = "Reset [ < ]";
-        send = true;
-    };
+    const projects = Array.from(document.querySelectorAll(".mdl-project"), n => {
+        n.active = true;
+        n.tags = n.firstElementChild.getAttribute('data-tags').split(' ');
+        return n
+    });
 
-    const reset = function () {
-        result.style.display = "none";
-        textarea.value = "";
-        address.textContent = "null";
-        textarea.style.display = "block";
-        anchor.innerText = "Send message [ > ]";
-        send = false;
-    };
+    /**
+     * Validates Contact form.
+     */
+    (function () {
+        const regex = /\+?[\d .-]{11,}|(?:[a-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[a-z0-9!#$%&'*+/=?^_`{|}~-]+)*|"(?:[\x01-\x08\x0b\x0c\x0e-\x1f\x21\x23-\x5b\x5d-\x7f]|\\[\x01-\x09\x0b\x0c\x0e-\x7f])*")@(?:(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z0-9](?:[a-z0-9-]*[a-z0-9])?|\[(?:(?:(2(5[0-5]|[0-4][0-9])|1[0-9][0-9]|[1-9]?[0-9]))\.){3}(?:(2(5[0-5]|[0-4][0-9])|1[0-9][0-9]|[1-9]?[0-9])|[a-z0-9-]*[a-z0-9]:(?:[\x01-\x08\x0b\x0c\x0e-\x1f\x21-\x5a\x53-\x7f]|\\[\x01-\x09\x0b\x0c\x0e-\x7f])+)\])/;
+        const textarea = document.getElementById("message");
+        const result = document.getElementById("result");
+        const address = document.getElementById("sender");
+        const submit = document.getElementById("send");
+        const anchor = submit.querySelector("a");
+        let send = false;
+        let contact = null;
+        let current = null;
 
-    textarea.onkeyup = function () {
-        current = textarea.value.match(regex);
+        const showResult = function () {
+            textarea.style.display = "none";
+            result.style.display = "block";
+            anchor.innerText = "Reset [ < ]";
+            send = true;
+        };
 
-        if (current !== contact) {
-            contact = current;
-            address.textContent = contact ? contact[0] : "null";
+        const reset = function () {
+            result.style.display = "none";
+            textarea.value = "";
+            address.textContent = "null";
+            textarea.style.display = "block";
+            anchor.innerText = "Send message [ > ]";
+            send = false;
+        };
+
+        textarea.onkeyup = function () {
+            current = textarea.value.match(regex);
+
+            if (current !== contact) {
+                contact = current;
+                address.textContent = contact ? contact[0] : "null";
+            }
+        };
+
+        submit.onclick = function (e) {
+            e.preventDefault();
+            if (send) return reset();
+            if (!contact) address.innerHTML = "<span class='red' >Please include a way for me to contact you.</span>";
+            else fetch(anchor.href, {
+                method: "POST",
+                body: JSON.stringify({message: textarea.value, sender: contact[0]}),
+                headers: {
+                    'Content-Type': 'application/json'
+                }
+            })
+                .then(response => response.json())
+                .then(json => result.innerHTML = json.success ? "<h5 class='yel'>Your message has been send</h5>" : "<h5 class='red'>Message could not be send</h5>")
+                .catch(error => result.innerHTML = `<h5 class='red'>${error}</h5>`)
+                .finally(showResult);
         }
-    };
+    })();
 
-    submit.onclick = function (e) {
-        e.preventDefault();
-        if (send) return reset();
-        if (!contact) address.innerHTML = "<span class='red' >Please include a way for me to contact you.</span>";
-        else fetch(anchor.href, {
-            method: "POST",
-            body: JSON.stringify({message: textarea.value, sender: contact[0]}),
-            headers: {
-                'Content-Type': 'application/json'
-            }
-        })
-            .then(response => response.json())
-            .then(json => result.innerHTML = json.success ? "<h5 class='yel'>Your message has been send</h5>" : "<h5 class='red'>Message could not be send</h5>")
-            .catch(error => result.innerHTML = `<h5 class='red'>${error}</h5>`)
-            .finally(showResult);
-    }
-};
+    const Animator = function () {
 
-const Animator = function () {
+        const timeStep = 1;     // milliseconds
+        const frameStep = 20;   // pixels
 
-    const timeStep = 1;     // milliseconds
-    const frameStep = 20;   // pixels
+        const CssModalMaxHeight = getComputedStyle(document.body).getPropertyValue('--modal-max-height').trim().slice(0, -1);
+        const CssModalWidth = getComputedStyle(document.body).getPropertyValue('--modal-width').trim().slice(0, -1);
+        const CssProjHeight = getComputedStyle(document.body).getPropertyValue('--proj-page-list-height').trim();
+        let CssStartLeft = null;
+        let CssStartTop = null;
 
-    const CssModalMaxHeight = getComputedStyle(document.body).getPropertyValue('--modal-max-height').trim().slice(0, -1);
-    const CssModalWidth = getComputedStyle(document.body).getPropertyValue('--modal-width').trim().slice(0, -1);
-    const CssProjHeight = getComputedStyle(document.body).getPropertyValue('--proj-page-list-height').trim();
-    let CssStartLeft = null;
-    let CssStartTop = null;
+        let documentHeight = null;
+        let modalMaxHeight = null;
+        let modalWidth = null;
 
-    let documentHeight = null;
-    let modalMaxHeight = null;
-    let modalWidth = null;
-
-    const setLimits = function () {
-        documentHeight = document.body.clientHeight;
-        modalMaxHeight = documentHeight * (CssModalMaxHeight / 100);
-        modalWidth = document.body.clientWidth * (CssModalWidth / 100);
-    };
-
-    const setAnchor = function (id) {
-        const navItemRect = document.getElementById(`menu${id}`).getBoundingClientRect();
-        CssStartLeft = navItemRect.right;
-        CssStartTop = navItemRect.top + 1;
-    };
-
-    const markMenu = function (mID, current) {
-        const navItem = document.querySelector(`#menu${mID}`);
-        if (current) navItem.className += " current";
-        else navItem.className = navItem.className.replace(/\bcurrent\b/g, "");
-    };
-
-    const show = function (modal, target) {
-        if (modal !== target) this.spot(target, false);
-        markMenu(modal.id, true);
-        setLimits();
-        setAnchor(modal.id);
-        modal.style.left = `${CssStartLeft}px`;
-        modal.style.top = `${CssStartTop}px`;
-        modal.style.borderTop = "solid white 1px";
-        let currWidth = 0;
-        let currHeight = 0;
-        let currTop = CssStartTop;
-
-        const height = function () {
-            currHeight += frameStep;
-            if (currHeight + CssStartTop >= documentHeight) grow();
-            else if (currHeight < modal.scrollHeight && currHeight < modalMaxHeight) {
-                setTimeout(height, timeStep);
-                modal.style.height = `${currHeight}px`;
-            } else {
-                modal.style.height = `${modal.scrollHeight <= modalMaxHeight ? modal.scrollHeight : modalMaxHeight}px`;
-                move();
-            }
+        const setLimits = function () {
+            documentHeight = document.body.clientHeight;
+            modalMaxHeight = documentHeight * (CssModalMaxHeight / 100);
+            modalWidth = document.body.clientWidth * (CssModalWidth / 100);
         };
 
-        const grow = function () {
-            currTop -= frameStep;
-            currHeight += frameStep;
-            if (currHeight < modal.scrollHeight && currHeight < modalMaxHeight) {
-                setTimeout(grow, timeStep);
-                modal.style.top = `${currTop}px`;
-                modal.style.height = `${currHeight}px`;
-            } else {
-                modal.style.height = `${modal.scrollHeight <= modalMaxHeight ? modal.scrollHeight : modalMaxHeight}px`;
-                move();
-            }
+        const setAnchor = function (id) {
+            const navItemRect = document.getElementById(`menu${id}`).getBoundingClientRect();
+            CssStartLeft = navItemRect.right;
+            CssStartTop = navItemRect.top + 1;
         };
 
-        const move = function () {
-            currHeight = parseFloat(modal.style.height);
-            const targetTop = (documentHeight - currHeight) / 2;
-            (function up() {
+        const markMenu = function (mID, current) {
+            const navItem = document.querySelector(`#menu${mID}`);
+            if (current) navItem.className += " current";
+            else navItem.className = navItem.className.replace(/\bcurrent\b/g, "");
+        };
+
+        const show = function (modal, target) {
+            if (modal !== target) this.spot(target, false);
+            markMenu(modal.id, true);
+            setLimits();
+            setAnchor(modal.id);
+            modal.style.left = `${CssStartLeft}px`;
+            modal.style.top = `${CssStartTop}px`;
+            modal.style.borderTop = "solid white 1px";
+            let currWidth = 0;
+            let currHeight = 0;
+            let currTop = CssStartTop;
+
+            const height = function () {
+                currHeight += frameStep;
+                if (currHeight + CssStartTop >= documentHeight) grow();
+                else if (currHeight < modal.scrollHeight && currHeight < modalMaxHeight) {
+                    setTimeout(height, timeStep);
+                    modal.style.height = `${currHeight}px`;
+                } else {
+                    modal.style.height = `${modal.scrollHeight <= modalMaxHeight ? modal.scrollHeight : modalMaxHeight}px`;
+                    move();
+                }
+            };
+
+            const grow = function () {
                 currTop -= frameStep;
-                if (currTop > targetTop) {
-                    setTimeout(up, timeStep);
+                currHeight += frameStep;
+                if (currHeight < modal.scrollHeight && currHeight < modalMaxHeight) {
+                    setTimeout(grow, timeStep);
+                    modal.style.top = `${currTop}px`;
+                    modal.style.height = `${currHeight}px`;
+                } else {
+                    modal.style.height = `${modal.scrollHeight <= modalMaxHeight ? modal.scrollHeight : modalMaxHeight}px`;
+                    move();
+                }
+            };
+
+            const move = function () {
+                currHeight = parseFloat(modal.style.height);
+                const targetTop = (documentHeight - currHeight) / 2;
+                (function up() {
+                    currTop -= frameStep;
+                    if (currTop > targetTop) {
+                        setTimeout(up, timeStep);
+                        modal.style.top = `${currTop}px`;
+                    } else {
+                        modal.style.top = `${targetTop}px`;
+                        modal.style.overflowY = "auto";
+                    }
+                })();
+            };
+
+            (function width() {
+                currWidth += frameStep;
+                if (currWidth < modalWidth) {
+                    setTimeout(width, timeStep);
+                    modal.style.width = `${currWidth}px`;
+                } else {
+                    modal.style.width = `${modalWidth}px`;
+                    modal.style.border = "solid white 1px";
+                    height();
+                }
+            })()
+        };
+
+        const hide = function (modal) {
+            setAnchor(modal.id);
+            let currWidth = modal.offsetWidth;
+            let currHeight = modal.offsetHeight;
+            let currTop = modal.offsetTop;
+            modal.style.overflowY = "hidden";
+
+            const shrink = function () {
+                currHeight -= frameStep;
+                currTop += (frameStep / 2);
+                if (currHeight >= 0) {
+                    setTimeout(shrink, timeStep);
+                    modal.style.height = `${currHeight}px`;
                     modal.style.top = `${currTop}px`;
                 } else {
-                    modal.style.top = `${targetTop}px`;
+                    modal.style.height = "0px";
+                    modal.style.top = `${CssStartTop}px`;
+                    width();
+                }
+            };
+
+            const width = function () {
+                modal.style.borderBottom = "none";
+                (function short() {
+                    currWidth -= frameStep;
+                    if (currWidth > 0) {
+                        setTimeout(short, timeStep);
+                        modal.style.width = `${currWidth}px`;
+                    } else {
+                        modal.style.width = "0px";
+                        modal.style.border = "none";
+                        markMenu(modal.id, false);
+                    }
+                })();
+            };
+
+            (function move() {
+                currTop += frameStep;
+                if (currTop + (currHeight / 2) <= CssStartTop) {
+                    setTimeout(move, timeStep);
+                    modal.style.top = `${currTop}px`;
+                } else {
+                    modal.style.top = `${CssStartTop - (modal.offsetHeight / 2)}px`;
+                    shrink();
+                }
+            })()
+        };
+
+        const btnSet = function (modal = null) {
+            const element = modal ? modal : document;
+            const id = modal ? modal.id : "";
+            element.querySelectorAll(".mdl-x > a").forEach(function (e) {
+                e.href = `#${id}`;
+                e.text = modal ? "Back [ < ]" : "Close [ x ]";
+            })
+        };
+
+        const adapt = function (modal, targetHeight) {
+            let currHeight = modal.offsetHeight;
+            let currTop = modal.offsetTop;
+            const adjStep = targetHeight > currHeight ? frameStep : -frameStep;
+
+            (function adjust() {
+                currHeight += adjStep;
+                currTop -= adjStep / 2;
+                if (0 < adjStep && currHeight <= targetHeight || 0 > adjStep && currHeight >= targetHeight) {
+                    setTimeout(adjust, timeStep);
+                    modal.style.height = `${currHeight}px`;
+                    modal.style.top = `${currTop}px`
+                } else {
+                    modal.style.height = `${targetHeight}px`;
+                    modal.style.top = `${(documentHeight - targetHeight) / 2}px`;
                     modal.style.overflowY = "auto";
                 }
             })();
         };
 
-        (function width() {
-            currWidth += frameStep;
-            if (currWidth < modalWidth) {
-                setTimeout(width, timeStep);
-                modal.style.width = `${currWidth}px`;
-            } else {
-                modal.style.width = `${modalWidth}px`;
-                modal.style.border = "solid white 1px";
-                height();
-            }
-        })()
-    };
+        const swap = function (flip, flop) {
+            markMenu(flip.id, false);
+            markMenu(flop.id, true);
+            setLimits();
+            flip.style.overflowY = "hidden";
+            flop.style.left = flip.style.left;
+            flop.style.top = flip.style.top;
+            flop.style.width = flip.style.width;
+            const targetHeight = flop.scrollHeight <= modalMaxHeight ? flop.scrollHeight : modalMaxHeight;
+            flop.style.height = flip.style.height;
+            flop.style.border = flip.style.border;
 
-    const hide = function (modal) {
-        setAnchor(modal.id);
-        let currWidth = modal.offsetWidth;
-        let currHeight = modal.offsetHeight;
-        let currTop = modal.offsetTop;
-        modal.style.overflowY = "hidden";
+            flip.style.width = "0px";
+            flip.style.height = "0px";
+            flip.style.border = "none";
 
-        const shrink = function () {
-            currHeight -= frameStep;
-            currTop += (frameStep / 2);
-            if (currHeight >= 0) {
-                setTimeout(shrink, timeStep);
-                modal.style.height = `${currHeight}px`;
-                modal.style.top = `${currTop}px`;
-            } else {
-                modal.style.height = "0px";
-                modal.style.top = `${CssStartTop}px`;
-                width();
+            adapt(flop, targetHeight);
+        };
+
+        const spot = function (target, animate = true) {
+            if (target && !target.matches(".modal")) {
+                const project = target.closest(".mdl-project");
+                project.style.border = "none";
+                document.querySelectorAll(".list-ctl").forEach(e => e.style.display = "none");
+                projects.forEach(function (e) {
+                    if (e !== project) e.style.display = 'none';
+                    else {
+                        e.querySelector(".proj-page").style.height = "auto";
+                    }
+                });
+                const modal = project.closest(".modal");
+                btnSet(modal);
+                if (!animate) return;
+                setLimits();
+                modal.scrollTop = 0;
+                const scrollHeight = project.scrollHeight + modal.querySelector(".mdl-head").scrollHeight;
+                const targetHeight = scrollHeight <= modalMaxHeight ? scrollHeight : modalMaxHeight;
+                adapt(modal, targetHeight);
+            } else if (target) {
+                setLimits();
+                const targetHeight = target.scrollHeight <= modalMaxHeight ? target.scrollHeight : modalMaxHeight;
+                adapt(target, targetHeight);
             }
         };
 
-        const width = function () {
-            modal.style.borderBottom = "none";
-            (function short() {
-                currWidth -= frameStep;
-                if (currWidth > 0) {
-                    setTimeout(short, timeStep);
-                    modal.style.width = `${currWidth}px`;
-                } else {
-                    modal.style.width = "0px";
-                    modal.style.border = "none";
-                    markMenu(modal.id, false);
-                }
-            })();
+        const hasActiveNext = function (e) {
+            return e.nextElementSibling ? e.nextElementSibling.active ? true : hasActiveNext(e.nextElementSibling) : false;
         };
 
-        (function move() {
-            currTop += frameStep;
-            if (currTop + (currHeight / 2) <= CssStartTop) {
-                setTimeout(move, timeStep);
-                modal.style.top = `${currTop}px`;
-            } else {
-                modal.style.top = `${CssStartTop - (modal.offsetHeight / 2)}px`;
-                shrink();
-            }
-        })()
-    };
-
-    const btnSet = function (modal = null) {
-        const element = modal ? modal : document;
-        const id = modal ? modal.id : "";
-        element.querySelectorAll(".mdl-x > a").forEach(function (e) {
-            e.href = `#${id}`;
-            e.text = modal ? "Back [ < ]" : "Close [ x ]";
-        })
-    };
-
-    const adapt = function (modal, targetHeight) {
-        let currHeight = modal.offsetHeight;
-        let currTop = modal.offsetTop;
-        const adjStep = targetHeight > currHeight ? frameStep : -frameStep;
-
-        (function adjust() {
-            currHeight += adjStep;
-            currTop -= adjStep / 2;
-            if (0 < adjStep && currHeight <= targetHeight || 0 > adjStep && currHeight >= targetHeight) {
-                setTimeout(adjust, timeStep);
-                modal.style.height = `${currHeight}px`;
-                modal.style.top = `${currTop}px`
-            } else {
-                modal.style.height = `${targetHeight}px`;
-                modal.style.top = `${(documentHeight - targetHeight) / 2}px`;
-                modal.style.overflowY = "auto";
-            }
-        })();
-    };
-
-    const swap = function (flip, flop) {
-        markMenu(flip.id, false);
-        markMenu(flop.id, true);
-        setLimits();
-        flip.style.overflowY = "hidden";
-        flop.style.left = flip.style.left;
-        flop.style.top = flip.style.top;
-        flop.style.width = flip.style.width;
-        const targetHeight = flop.scrollHeight <= modalMaxHeight ? flop.scrollHeight : modalMaxHeight;
-        flop.style.height = flip.style.height;
-        flop.style.border = flip.style.border;
-
-        flip.style.width = "0px";
-        flip.style.height = "0px";
-        flip.style.border = "none";
-
-        adapt(flop, targetHeight);
-    };
-
-    const spot = function (target, animate = true) {
-        if (target && !target.matches(".modal")) {
-            const project = target.closest(".mdl-project");
-            project.style.border = "none";
-            document.querySelectorAll(".list-ctl").forEach(e => e.style.display = "none");
-            document.querySelectorAll(".mdl-project").forEach(function (e) {
-                if (e !== project) e.style.display = 'none';
-                else {
-                    e.querySelector(".proj-page").style.height = "auto";
-                }
+        const list = function () {
+            document.querySelectorAll(".list-ctl").forEach(e => e.style.display = "");
+            projects.forEach(function (e) {
+                e.style.display = e.active ? "" : "none";
+                e.style.borderBottom = hasActiveNext(e) ? "1px solid white" : "none";
+                e.querySelector(".proj-page").style.height = CssProjHeight;
             });
-            const modal = project.closest(".modal");
-            btnSet(modal);
-            if (!animate) return;
-            setLimits();
-            modal.scrollTop = 0;
-            const scrollHeight = project.scrollHeight + modal.querySelector(".mdl-head").scrollHeight;
-            const targetHeight = scrollHeight <= modalMaxHeight ? scrollHeight : modalMaxHeight;
+            btnSet();
+            const modal = document.querySelector(':target');
+            let targetHeight = Array.from(modal.querySelectorAll('.mdl-flex, .mdl-f, .mdl-head')).reduce((acc, currElem) => acc + currElem.offsetHeight, 0) + 1;
+            targetHeight = targetHeight <= modalMaxHeight ? targetHeight : modalMaxHeight;
             adapt(modal, targetHeight);
-        } else if (target) {
-            setLimits();
-            const targetHeight = target.scrollHeight <= modalMaxHeight ? target.scrollHeight : modalMaxHeight;
-            adapt(target, targetHeight);
+        };
+
+        return {
+            show: show,
+            hide: hide,
+            swap: swap,
+            spot: spot,
+            list: list,
         }
     };
 
-    const list = function () {
-        document.querySelectorAll(".list-ctl").forEach(e => e.style.display = "");
-        document.querySelectorAll(".mdl-project").forEach(function (e) {
-            e.style.display = "";
-            e.style.borderBottom = "1px solid white";
-            e.querySelector(".proj-page").style.height = CssProjHeight;
-        });
-        btnSet();
-    };
-
-    return {
-        show: show,
-        hide: hide,
-        swap: swap,
-        spot: spot,
-        list: list,
-    }
-};
-
-const Sieve = function () {
-    let selectors = Array.from(document.querySelectorAll("menu#porglang > li.active, menu#platform > li.active"));
-    let operators = Array.from(document.querySelectorAll("menu#operator > li.active"));
-    const or = document.getElementById('|');
-    const and = document.getElementById('&');
-    const not = document.getElementById('!');
-
-    const toggleOperator = function (selector) {
-        switch (selector) {
-            case not:
-                operators.includes(not) ? deactivate(not, true) : activate(not, true);
-                return true;
-            case and:
-                if (operators.includes(selector)) return true;
-                deactivate(or, true);
-                activate(and, true);
-                return true;
-            case or :
-                if (operators.includes(selector)) return true;
-                deactivate(and, true);
-                activate(or, true);
-                return true;
-        }
-
-        return false;
-    };
-
-    const activate = function (selector, operator = false) {
-        const collection = operator ? operators : selectors;
-        selector.className = "active";
-        collection.push(selector);
-    };
-
-    const deactivate = function (selector, operator = false) {
-        const collection = operator ? operators : selectors;
-        selector.className = "";
-        const i = collection.indexOf(selector);
-        if (i !== -1) collection.splice(i, 1);
-    };
-
-    const toggle = function (selector) {
-        selectors.includes(selector) ? deactivate(selector) : activate(selector)
-    };
-
-    const select = function (tag) {
-        const selector = document.getElementById(tag.innerText);
-        if (!toggleOperator(selector)) toggle(selector);
-        console.log('operators:');
-        console.log(operators);
-        console.log('selectors:');
-        console.log(selectors);
-    };
-
-    return {
-        select: select
-    }
-};
-
-const Mutagen = function () {
-
-    Validator();
     const animator = Animator();
+
+    const Sieve = function () {
+        let selectors = Array.from(document.querySelectorAll("menu#porglang > li.active, menu#platform > li.active"));
+        const or = document.getElementById('|');
+        const and = document.getElementById('&');
+        const not = document.getElementById('!');
+        let operators = {
+            and: and.className === "active",
+            not: not.className === "active"
+        };
+
+        const filter = function () {
+            if (selectors.length !== 0) {
+                projects.forEach(function (project) {
+                    selectors.some(function (selector) {
+                        project.active = project.tags.includes(selector) ? !operators.not : operators.not;
+                        return project.active ? !operators.and : operators.and;
+                    })
+                });
+            } else {
+                projects.forEach(p => p.active = true);
+            }
+            animator.list();
+        };
+
+        const toggleOperator = function (selector) {
+            switch (selector) {
+                case not:
+                    operators.not = !operators.not;
+                    selector.className = operators.not ? "active" : "";
+                    return true;
+                case and:
+                    operators.and = true;
+                    or.className = "";
+                    selector.className = "active";
+                    return true;
+                case or :
+                    operators.and = false;
+                    and.className = "";
+                    selector.className = "active";
+                    return true;
+            }
+            return false;
+        };
+
+        const activate = function (selector) {
+            selector.className = "active";
+            selectors.push(selector.innerText);
+        };
+
+        const deactivate = function (selector) {
+            selector.className = "";
+            const i = selectors.indexOf(selector.innerText);
+            if (i !== -1) selectors.splice(i, 1);
+        };
+
+        const toggle = function (selector) {
+            selectors.includes(selector.innerText) ? deactivate(selector) : activate(selector)
+        };
+
+        const select = function (tag) {
+            const selector = document.getElementById(tag.innerText);
+            if (!toggleOperator(selector)) toggle(selector);
+            filter()
+        };
+
+        return {
+            select: select
+        }
+    };
+
     const sieve = Sieve();
     let currModal = null;
     let prevModal = null;
@@ -393,7 +422,9 @@ const Mutagen = function () {
     window.onhashchange = mutate;
     window.onkeyup = logger;
     document.querySelectorAll(".tag-menu > li, .mdl-f li").forEach(e => e.onclick = filter);
-    // document.querySelectorAll(".mdl-f li").forEach(e => e.onclick = sieve.filter);
+    document.querySelectorAll(".tag-menu > li, .mdl-f li").forEach(e => e.addEventListener('mousedown', function (e) {
+        e.preventDefault();
+    }, false));
 
     // Triggers
     if (window.location.hash) window.onhashchange(null);

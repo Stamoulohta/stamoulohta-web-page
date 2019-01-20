@@ -25,7 +25,7 @@ git clone origin [grav-root/user]
 
 ## TODO
 
+* links
 * mobile
-* Filters
 * Dots
 * Meta Mutate

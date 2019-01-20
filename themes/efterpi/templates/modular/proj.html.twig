@@ -1,7 +1,8 @@
 
 
 {% block modal_content %}
-    <div id="{{ page.slug }}" class="proj-page">
+    <div id="{{ page.slug }}" class="proj-page"
+         data-tags="{{ page.taxonomy.platform|merge(page.taxonomy.proglang)|join(' ') }}">
         <div class="mdl-proj-content">
             <h3 class="mdl-title">{{ page.title }}</h3>
             <h5 class="mdl-subtitle">{{ page.header.subtitle }}</h5>
