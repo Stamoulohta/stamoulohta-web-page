@@ -25,7 +25,7 @@
 
 html {
     width:100%;
-    font-size:12px;
+    font-size: 14px;
     overflow-y: auto;
     box-sizing: border-box;
     -webkit-box-sizing: border-box;
@@ -113,7 +113,7 @@ a:active {
 #marquee {
     display: inline-block;
     position: relative;
-    padding:6rem 0 0 2.5rem;
+    padding: 6rem 2.5rem 0 2.5rem;
 
 }
 
@@ -133,10 +133,9 @@ h1 {
 
 #stamoulohta {
     display: inline-block;
-    height: 35rem;
-    width: auto;
-    /*height: 45vh;*/
-    /*width: auto;*/
+    height: auto;
+    width: 580px;
+    max-width: 100%;
 }
 
 #dot-l {
@@ -152,10 +151,8 @@ h1 {
 h1#description {
     display: inline-block;
     position: relative;
-    right: 28rem;
-    bottom: 0.5rem;
-    /*right: 35vh;*/
-    /*bottom: 3px;*/
+    right: 24rem;
+    bottom: 0.2rem;
     font-weight: normal;
     font-size: 2.25rem;
 }
@@ -218,12 +215,9 @@ h1#description:before {
 
 #logo {
     position: absolute;
-    height: 51.6rem;
-    width: auto;
-    /*max-height:62vh;*/
-    /*max-width: 46vh;*/
-    /*height: auto;*/
-    /*width: 40%;*/
+    width: 460px;
+    height: auto;
+    max-width: 50%;
     bottom: 0;
     right: 0;
 }
@@ -393,10 +387,15 @@ h1#description:before {
     font-size: 2rem;
     margin: 0 0 1rem 0;
 }
-.mdl-subtitle{
+
+.mdl-subtitle, .mdl-info {
     font-weight: normal;
     font-size: 1.4rem;
     margin: 0.2rem 0;
+}
+
+.mdl-info {
+    color: var(--tag-color);
 }
 
 .tag-menu {
@@ -417,11 +416,11 @@ h1#description:before {
     color: var(--tag-color);
 }
 
-.tax-pfm:before {
+.enclosed:before {
     content: '(';
 }
 
-.tax-pfm:after {
+.enclosed:after {
     content: ')';
 }
 
@@ -622,4 +621,30 @@ textarea {
 
 .expand > a:visited {
     color: black;
+}
+
+@media only screen and (max-width: 960px) {
+
+    :root {
+        --nav-item-width: 9rem;
+    }
+
+    html {
+        font-size: 12px;
+    }
+
+    h1#description {
+        display: block;
+        top: 2rem;
+        bottom: 0;
+        right: 0;
+    }
+
+    .mdl-content {
+        margin: 1rem;
+    }
+
+    .mdl-thesis {
+        margin: 3rem 0;
+    }
 }

@@ -4,8 +4,8 @@
     <div class="mdl-content">
         <h3 class="mdl-title">{{ page.title }}</h3>
         <h5 class="mdl-subtitle">{{ page.header.subtitle }}</h5>
-        {% for platform in page.header.info %}
-            <h5 class="mdl-info mdl-platform">{{ platform }}</h5>
+        {% for info in page.header.info %}
+            <h5 class="mdl-info enclosed">{{ info }}</h5>
         {% endfor %}
         <div class="mdl-thesis">
             {{ page.content }}
