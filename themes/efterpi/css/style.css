@@ -309,9 +309,8 @@ h1#description:before {
 }
 
 .mdl-f {
-    max-width: 70%;
+    max-width: calc(100% - 11.2rem);
     background-color: black;
-    color: lightblue;
     display: inline-block;
     cursor: default;
 }
@@ -477,6 +476,13 @@ h1#description:before {
 
 .proj-sr:first-of-type:before {
     content: "Share: ";
+}
+
+.null {
+    font-size: 1.5rem;
+    margin: 1rem;
+    text-align: center;
+    text-decoration: none;
 }
 
 /** CONTACT **/

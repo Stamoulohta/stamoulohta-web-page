@@ -4,70 +4,26 @@
 
 const Mutagen = function () {
 
+    document.querySelectorAll(".no-js")
+        .forEach(e => e.className = e.className.replace(/\bno-js\b/g, ""));
+
     const projects = Array.from(document.querySelectorAll(".mdl-project"), n => {
         n.active = true;
         n.tags = n.firstElementChild.getAttribute('data-tags').split(' ');
         return n
     });
 
+    const shrug = document.querySelector(".null");
+    shrug.style.display = "none";
+
+    let currModal = null;
+    let prevModal = null;
+    let inside = false;
+
     /**
-     * Validates Contact form.
+     * Animates Modals and Content.
      */
-    (function () {
-        const regex = /\+?[\d .-]{11,}|(?:[a-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[a-z0-9!#$%&'*+/=?^_`{|}~-]+)*|"(?:[\x01-\x08\x0b\x0c\x0e-\x1f\x21\x23-\x5b\x5d-\x7f]|\\[\x01-\x09\x0b\x0c\x0e-\x7f])*")@(?:(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z0-9](?:[a-z0-9-]*[a-z0-9])?|\[(?:(?:(2(5[0-5]|[0-4][0-9])|1[0-9][0-9]|[1-9]?[0-9]))\.){3}(?:(2(5[0-5]|[0-4][0-9])|1[0-9][0-9]|[1-9]?[0-9])|[a-z0-9-]*[a-z0-9]:(?:[\x01-\x08\x0b\x0c\x0e-\x1f\x21-\x5a\x53-\x7f]|\\[\x01-\x09\x0b\x0c\x0e-\x7f])+)\])/;
-        const textarea = document.getElementById("message");
-        const result = document.getElementById("result");
-        const address = document.getElementById("sender");
-        const submit = document.getElementById("send");
-        const anchor = submit.querySelector("a");
-        let send = false;
-        let contact = null;
-        let current = null;
-
-        const showResult = function () {
-            textarea.style.display = "none";
-            result.style.display = "block";
-            anchor.innerText = "Reset [ < ]";
-            send = true;
-        };
-
-        const reset = function () {
-            result.style.display = "none";
-            textarea.value = "";
-            address.textContent = "null";
-            textarea.style.display = "block";
-            anchor.innerText = "Send message [ > ]";
-            send = false;
-        };
-
-        textarea.onkeyup = function () {
-            current = textarea.value.match(regex);
-
-            if (current !== contact) {
-                contact = current;
-                address.textContent = contact ? contact[0] : "null";
-            }
-        };
-
-        submit.onclick = function (e) {
-            e.preventDefault();
-            if (send) return reset();
-            if (!contact) address.innerHTML = "<span class='red' >Please include a way for me to contact you.</span>";
-            else fetch(anchor.href, {
-                method: "POST",
-                body: JSON.stringify({message: textarea.value, sender: contact[0]}),
-                headers: {
-                    'Content-Type': 'application/json'
-                }
-            })
-                .then(response => response.json())
-                .then(json => result.innerHTML = json.success ? "<h5 class='yel'>Your message has been send</h5>" : "<h5 class='red'>Message could not be send</h5>")
-                .catch(error => result.innerHTML = `<h5 class='red'>${error}</h5>`)
-                .finally(showResult);
-        }
-    })();
-
-    const Animator = function () {
+    const animator = function () {
 
         const timeStep = 1;     // milliseconds
         const frameStep = 20;   // pixels
@@ -298,9 +254,10 @@ const Mutagen = function () {
                 e.style.borderBottom = hasActiveNext(e) ? "1px solid white" : "none";
                 e.querySelector(".proj-page").style.height = CssProjHeight;
             });
+            shrug.style.display = projects.some(p => p.active) ? "none" : "";
             btnSet();
             const modal = document.querySelector(':target');
-            let targetHeight = Array.from(modal.querySelectorAll('.mdl-flex, .mdl-f, .mdl-head')).reduce((acc, currElem) => acc + currElem.offsetHeight, 0) + 1;
+            let targetHeight = Array.from(modal.querySelectorAll('.mdl-flex, .mdl-f')).reduce((acc, currElem) => acc + currElem.offsetHeight, 0) + 21; // .mdl-head -> 1.5rem == 21px
             targetHeight = targetHeight <= modalMaxHeight ? targetHeight : modalMaxHeight;
             adapt(modal, targetHeight);
         };
@@ -312,11 +269,69 @@ const Mutagen = function () {
             spot: spot,
             list: list,
         }
-    };
+    }();
 
-    const animator = Animator();
+    /**
+     * Validates Contact Form.
+     */
+    (function () {
+        const regex = /\+?[\d .-]{11,}|(?:[a-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[a-z0-9!#$%&'*+/=?^_`{|}~-]+)*|"(?:[\x01-\x08\x0b\x0c\x0e-\x1f\x21\x23-\x5b\x5d-\x7f]|\\[\x01-\x09\x0b\x0c\x0e-\x7f])*")@(?:(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z0-9](?:[a-z0-9-]*[a-z0-9])?|\[(?:(?:(2(5[0-5]|[0-4][0-9])|1[0-9][0-9]|[1-9]?[0-9]))\.){3}(?:(2(5[0-5]|[0-4][0-9])|1[0-9][0-9]|[1-9]?[0-9])|[a-z0-9-]*[a-z0-9]:(?:[\x01-\x08\x0b\x0c\x0e-\x1f\x21-\x5a\x53-\x7f]|\\[\x01-\x09\x0b\x0c\x0e-\x7f])+)\])/;
+        const textarea = document.getElementById("message");
+        const result = document.getElementById("result");
+        const address = document.getElementById("sender");
+        const submit = document.getElementById("send");
+        const anchor = submit.querySelector("a");
+        let send = false;
+        let contact = null;
+        let current = null;
 
-    const Sieve = function () {
+        const showResult = function () {
+            textarea.style.display = "none";
+            result.style.display = "block";
+            anchor.innerText = "Reset [ < ]";
+            send = true;
+        };
+
+        const reset = function () {
+            result.style.display = "none";
+            textarea.value = "";
+            address.textContent = "null";
+            textarea.style.display = "block";
+            anchor.innerText = "Send message [ > ]";
+            send = false;
+        };
+
+        textarea.onkeyup = function () {
+            current = textarea.value.match(regex);
+
+            if (current !== contact) {
+                contact = current;
+                address.textContent = contact ? contact[0] : "null";
+            }
+        };
+
+        submit.onclick = function (e) {
+            e.preventDefault();
+            if (send) return reset();
+            if (!contact) address.innerHTML = "<span class='red' >Please include a way for me to contact you.</span>";
+            else fetch(anchor.href, {
+                method: "POST",
+                body: JSON.stringify({message: textarea.value, sender: contact[0]}),
+                headers: {
+                    'Content-Type': 'application/json'
+                }
+            })
+                .then(response => response.json())
+                .then(json => result.innerHTML = json.success ? "<h5 class='yel'>Your message has been send</h5>" : "<h5 class='red'>Message could not be send</h5>")
+                .catch(error => result.innerHTML = `<h5 class='red'>${error}</h5>`)
+                .finally(showResult);
+        }
+    })();
+
+    /**
+     * Filters Projects.
+     */
+    (function () {
         let selectors = Array.from(document.querySelectorAll("menu#porglang > li.active, menu#platform > li.active"));
         const or = document.getElementById('|');
         const and = document.getElementById('&');
@@ -329,7 +344,7 @@ const Mutagen = function () {
         const filter = function () {
             if (selectors.length !== 0) {
                 projects.forEach(function (project) {
-                    selectors.some(function (selector) {
+                    selectors.some(selector => {
                         project.active = project.tags.includes(selector) ? !operators.not : operators.not;
                         return project.active ? !operators.and : operators.and;
                     })
@@ -376,33 +391,22 @@ const Mutagen = function () {
         };
 
         const select = function (tag) {
-            const selector = document.getElementById(tag.innerText);
+            const selector = document.getElementById(tag.target.innerText);
             if (!toggleOperator(selector)) toggle(selector);
-            filter()
+            filter();
+            window.onhashchange(null);
         };
 
-        return {
-            select: select
-        }
-    };
-
-    const sieve = Sieve();
-    let currModal = null;
-    let prevModal = null;
-    let inside = false;
-
-    document.querySelectorAll(".no-js")
-        .forEach(e => e.className = e.className.replace(/\bno-js\b/g, ""));
+        document.querySelectorAll(".tag-menu > li, .mdl-f li").forEach(e => {
+            e.addEventListener('mousedown', e => e.preventDefault(), false);
+            e.onclick = select;
+        });
+    })();
 
     const logger = function (e) {
         if (e.key === "Escape") window.location.hash = '#';
         else if (e.key === ":") (function () {
         })(); //TODO: Add vim shortcuts. ;]
-    };
-
-    const filter = function (e) {
-        sieve.select(e.target);
-        window.onhashchange(null);
     };
 
     const mutate = function () {
@@ -411,20 +415,25 @@ const Mutagen = function () {
         inside = target && target.matches(".proj-page");
         //TODO: setMeta(target);
         currModal = target ? target.closest(".modal") : null;
-        if (!currModal && prevModal) animator.hide(prevModal);
-        else if (currModal && !prevModal) animator.show(currModal, target);
-        else if (currModal !== prevModal) animator.swap(prevModal, currModal);
-        else animator.spot(target);
+        if (!currModal && prevModal) {
+            animator.hide(prevModal);
+            console.log("hide")
+        } else if (currModal && !prevModal) {
+            animator.show(currModal, target);
+            console.log("show")
+        } else if (currModal !== prevModal) {
+            animator.swap(prevModal, currModal);
+            console.log("swap")
+        } else {
+            animator.spot(target);
+            console.log("spot")
+        }
         prevModal = currModal;
     };
 
     // Listeners
     window.onhashchange = mutate;
     window.onkeyup = logger;
-    document.querySelectorAll(".tag-menu > li, .mdl-f li").forEach(e => e.onclick = filter);
-    document.querySelectorAll(".tag-menu > li, .mdl-f li").forEach(e => e.addEventListener('mousedown', function (e) {
-        e.preventDefault();
-    }, false));
 
     // Triggers
     if (window.location.hash) window.onhashchange(null);
@@ -432,4 +441,3 @@ const Mutagen = function () {
 };
 
 window.onload = Mutagen;
-
