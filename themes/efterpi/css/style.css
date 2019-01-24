@@ -619,7 +619,7 @@ textarea {
     color: white;
 }
 
-.expand > a:visited {
+.expand > a:visited, .expand > a {
     color: black;
 }
 
