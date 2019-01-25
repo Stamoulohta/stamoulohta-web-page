@@ -424,7 +424,10 @@ const Mutagen = function () {
     };
 
     window.onkeyup = e => {
-        if (e.key === "Escape") window.location.hash = '#'
+        if (e.key === "Escape") {
+            if (inside) window.history.back();
+            else window.location.hash = '#'
+        }
     };
 
     /* Triggers */
