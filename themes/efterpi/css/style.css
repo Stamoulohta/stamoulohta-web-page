@@ -659,11 +659,6 @@ textarea {
         right: 0;
     }
 
-    .mdl-x {
-        padding: 1rem 2rem;
-        top: -.1rem;
-    }
-
     .mdl-content {
         margin: 1rem;
     }
@@ -675,5 +670,13 @@ textarea {
     .expand {
         margin-left: 3rem;
         padding: 0;
+    }
+}
+
+@media only screen and (max-width: 750px) {
+
+    .mdl-x {
+        padding: 1rem 2rem;
+        top: -.1rem;
     }
 }
