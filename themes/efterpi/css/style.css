@@ -398,7 +398,7 @@ h1#description:before {
 }
 
 .tag-menu {
-    display: inline-block;
+    display: inline-flex;
     padding: 0;
     font-weight: normal;
     font-size: 1.4rem;
