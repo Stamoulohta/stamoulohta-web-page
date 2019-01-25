@@ -218,6 +218,7 @@ const Mutagen = function () {
         };
 
         const spot = function (target, animate = true) {
+            // TODO: ensure display = "";
             if (target && !target.matches(".modal")) {
                 const project = target.closest(".mdl-project");
                 project.style.border = "none";
@@ -332,6 +333,7 @@ const Mutagen = function () {
      * Filters Projects.
      */
     (function () {
+        // TODO: use url query string
         let selectors = Array.from(document.querySelectorAll("menu#porglang > li.active, menu#platform > li.active"));
         const or = document.getElementById('|');
         const and = document.getElementById('&');
@@ -391,10 +393,10 @@ const Mutagen = function () {
         };
 
         const select = function (tag) {
+            if (inside) window.location.hash = "#_projects";
             const selector = document.getElementById(tag.target.innerText);
             if (!toggleOperator(selector)) toggle(selector);
             filter();
-            window.onhashchange(null);
         };
 
         document.querySelectorAll(".tag-menu > li, .mdl-f li").forEach(e => {
@@ -403,39 +405,29 @@ const Mutagen = function () {
         });
     })();
 
-    const logger = function (e) {
-        if (e.key === "Escape") window.location.hash = '#';
-        else if (e.key === ":") (function () {
-        })(); //TODO: Add vim shortcuts. ;]
-    };
+    /* Listeners */
 
-    const mutate = function () {
+    /**
+     * Mutate
+     */
+    window.onhashchange = function () {
         const target = document.querySelector(":target");
         if (inside) animator.list();
         inside = target && target.matches(".proj-page");
         //TODO: setMeta(target);
         currModal = target ? target.closest(".modal") : null;
-        if (!currModal && prevModal) {
-            animator.hide(prevModal);
-            console.log("hide")
-        } else if (currModal && !prevModal) {
-            animator.show(currModal, target);
-            console.log("show")
-        } else if (currModal !== prevModal) {
-            animator.swap(prevModal, currModal);
-            console.log("swap")
-        } else {
-            animator.spot(target);
-            console.log("spot")
-        }
+        if (!currModal && prevModal) animator.hide(prevModal);
+        else if (currModal && !prevModal) animator.show(currModal, target);
+        else if (currModal !== prevModal) animator.swap(prevModal, currModal);
+        else animator.spot(target);
         prevModal = currModal;
     };
 
-    // Listeners
-    window.onhashchange = mutate;
-    window.onkeyup = logger;
+    window.onkeyup = e => {
+        if (e.key === "Escape") window.location.hash = '#'
+    };
 
-    // Triggers
+    /* Triggers */
     if (window.location.hash) window.onhashchange(null);
     else window.location.hash = "#_about";
 };
