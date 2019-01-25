@@ -12,8 +12,8 @@ taxonomies: [category, platform, proglang]
 
 metadata:
   generator: Grav
-  description: Stamoulohta, best Greek developer's personal web page.
-  keywords: stamoulohta, stamoulis, developer, greece, software, application, programmer
+  description: Stamoulohta, Greek developer's personal web page and projects showcase.
+  keywords: stamoulohta, stamoulis, developer, greece, software, application, programmer, best
   fb:app_id: 371534563649815
   og:type: article
   twitter:card: summary

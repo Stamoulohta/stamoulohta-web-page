@@ -2,6 +2,7 @@ vim: ts=2:sw=2:expandtab:fileencoding=utf-8
 
 title: About me
 subtitle: George Stamoulis
+menu: About
 info: [software developer]
 
 taxonomy:
