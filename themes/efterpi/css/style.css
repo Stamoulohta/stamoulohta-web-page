@@ -10,7 +10,7 @@
     --input-color: #5FF000;
     --footer-height:1.2rem;
     --nav-item-width: 15rem;
-    --proj-page-list-height: 15.5rem;
+    --proj-page-list-height: 15.8rem;
     --modal-max-height: 75%; /* XXX: keep as percentage */
     --modal-width: 60%; /* XXX: keep as percentage */
     --textarea-height: 30rem;
@@ -170,7 +170,7 @@ h1#description:before {
     align-items: flex-end;
     width: 20%;
     min-width: var(--nav-item-width);
-    height: 9rem; /* TODO: make height dynamic */
+    height: 9rem;
     margin-top: 5rem;
     color: black;
     font-size: 1.5rem;
@@ -197,11 +197,11 @@ h1#description:before {
     color: black;
 }
 
-.main-nav a:before {
+.nav-enclosed:before {
     content: '- ';
 }
 
-.main-nav a:after {
+.nav-enclosed:after {
     content: ':';
     margin-left: -0.5rem;
 }
@@ -629,7 +629,11 @@ textarea {
     color: black;
 }
 
-@media only screen and (max-width: 960px) {
+/** MOBILE **/
+
+
+@media only screen and (max-width: 1050px) {
+
 
     :root {
         --nav-item-width: 9rem;
@@ -639,11 +643,25 @@ textarea {
         font-size: 12px;
     }
 
+    .main-nav {
+        min-height: 30rem;
+        justify-content: center;
+    }
+
+    .nav-item {
+        margin: 1rem 0;
+    }
+
     h1#description {
         display: block;
         top: 2rem;
         bottom: 0;
         right: 0;
+    }
+
+    .mdl-x {
+        padding: 1rem 2rem;
+        top: -.1rem;
     }
 
     .mdl-content {
@@ -652,5 +670,10 @@ textarea {
 
     .mdl-thesis {
         margin: 3rem 0;
+    }
+
+    .expand {
+        margin-left: 3rem;
+        padding: 0;
     }
 }

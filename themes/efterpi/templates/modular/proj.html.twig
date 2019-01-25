@@ -1,32 +1,36 @@
 {% block modal_content %}
-    <div id="{{ page.slug }}" class="proj-page"
-         data-tags="{{ page.taxonomy.platform|merge(page.taxonomy.proglang)|join(' ') }}">
+    <article id="{{ page.slug }}" class="proj-page"
+             data-tags="{{ page.taxonomy.platform|merge(page.taxonomy.proglang)|join(' ') }}">
         <div class="mdl-proj-content">
-            <h3 class="mdl-title">{{ page.title }}</h3>
-            <h5 class="mdl-subtitle">{{ page.header.subtitle }}</h5>
-            <menu class="tag-menu">
-                {% for platform in page.taxonomy.platform %}
-                    <li class="tax-pfm enclosed">{{ platform }}</li>{% endfor %}
-            </menu>
-            <menu class="tag-menu fl-r">
-                {% for lang in page.taxonomy.proglang %}
-                    <li class="tax-pgl">{{ lang }}</li>{% endfor %}
-            </menu>
-            <div class="mdl-thesis clr">
-                {{ page.content }}
-            </div>
+            <header class="proj-info">
+                <h3 class="mdl-title">{{ page.title }}</h3>
+                <h5 class="mdl-subtitle">{{ page.header.subtitle }}</h5>
+                <menu class="tag-menu">
+                    {% for platform in page.taxonomy.platform %}
+                        <li class="tax-pfm enclosed">{{ platform }}</li>{% endfor %}
+                </menu>
+                <menu class="tag-menu fl-r">
+                    {% for lang in page.taxonomy.proglang %}
+                        <li class="tax-pgl">{{ lang }}</li>{% endfor %}
+                </menu>
+            </header>
+            <main class="details">
+                <div class="mdl-thesis clr">
+                    {{ page.content }}
+                </div>
+            </main>
         </div><!-- .mdl-proj-content -->
-        <div class="proj-link download"><p>
+        <div class="proj-link download details"><p>
                 {% for key, value in page.header.link %}
                     <a class="proj-dl" target="_blank" href="{{ value }}">{{ key }}</a>
                 {% endfor %}
             </p></div>
         <br/>
-        <div class="proj-link share"><p>
+        <div class="proj-link share details"><p>
                 {% for key, value in page.header.share %}
                     <span class="proj-sr"><a target="_blank" href="{{ value }}">{{ key }}</a></span>
                 {% endfor %}
             </p></div>
-    </div>
+    </article>
     <div class="btn expand list-ctl"><a href="#{{ page.slug }}">{{ "more>"|e }}</a></div>
 {% endblock %}

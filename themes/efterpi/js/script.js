@@ -31,6 +31,8 @@ const Mutagen = function () {
         const CssModalMaxHeight = getComputedStyle(document.body).getPropertyValue('--modal-max-height').trim().slice(0, -1);
         const CssModalWidth = getComputedStyle(document.body).getPropertyValue('--modal-width').trim().slice(0, -1);
         const CssProjHeight = getComputedStyle(document.body).getPropertyValue('--proj-page-list-height').trim();
+        let clientWidth = document.body.clientWidth;
+        let mobile = false;
         let CssStartLeft = null;
         let CssStartTop = null;
 
@@ -41,12 +43,12 @@ const Mutagen = function () {
         const setLimits = function () {
             documentHeight = document.body.clientHeight;
             modalMaxHeight = documentHeight * (CssModalMaxHeight / 100);
-            modalWidth = document.body.clientWidth * (CssModalWidth / 100);
+            modalWidth = mobile ? clientWidth * 0.9 : clientWidth * (CssModalWidth / 100);
         };
 
         const setAnchor = function (id) {
             const navItemRect = document.getElementById(`menu${id}`).getBoundingClientRect();
-            CssStartLeft = navItemRect.right;
+            CssStartLeft = mobile ? (clientWidth - modalWidth) / 2 : navItemRect.right;
             CssStartTop = navItemRect.top + 1;
         };
 
@@ -174,7 +176,8 @@ const Mutagen = function () {
             const id = modal ? modal.id : "";
             element.querySelectorAll(".mdl-x > a").forEach(function (e) {
                 e.href = `#${id}`;
-                e.text = modal ? "Back [ < ]" : "Close [ x ]";
+                if (mobile) e.text = modal ? "<" : "x";
+                else e.text = modal ? "Back [ < ]" : "Close [ x ]";
             })
         };
 
@@ -253,7 +256,8 @@ const Mutagen = function () {
             projects.forEach(function (e) {
                 e.style.display = e.active ? "" : "none";
                 e.style.borderBottom = hasActiveNext(e) ? "1px solid white" : "none";
-                e.querySelector(".proj-page").style.height = CssProjHeight;
+                if (mobile) e.querySelector(".proj-page").style.height = CssProjHeight; //TODO: e.querySelectorAll(".details").forEach( e => e.style.display = "none");
+                else e.querySelector(".proj-page").style.height = CssProjHeight;
             });
             shrug.style.display = projects.some(p => p.active) ? "none" : "";
             btnSet();
@@ -262,6 +266,14 @@ const Mutagen = function () {
             targetHeight = targetHeight <= modalMaxHeight ? targetHeight : modalMaxHeight;
             adapt(modal, targetHeight);
         };
+
+        window.onresize = _ => {
+            clientWidth = document.body.clientWidth;
+            mobile = clientWidth < 750;
+            btnSet();
+        };
+
+        window.onresize(null);
 
         return {
             show: show,

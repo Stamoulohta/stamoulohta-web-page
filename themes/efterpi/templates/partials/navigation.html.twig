@@ -2,7 +2,7 @@
         {% for module in page.children %}
             {% if not module.header.hidden %}
                 <div class="nav-item" id="menu{{ module.slug }}">
-                    <a href="#{{ module.slug }}">
+                    <a class="nav-enclosed" href="#{{ module.slug }}">
                         {{ module.menu }}
                     </a>
                 </div>
