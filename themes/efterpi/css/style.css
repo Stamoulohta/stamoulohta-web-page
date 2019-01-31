@@ -439,16 +439,13 @@ h1#description:before {
 }
 
 .proj-link {
-    display: inline-block;
+    display: inline-flex;
     padding: .5em;
 }
 
-.proj-link > p {
+.proj-link a {
     font-size: 1.16rem;
     margin: 0;
-}
-
-.proj-link a {
     color: white;
 }
 

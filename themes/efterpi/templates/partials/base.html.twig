@@ -1,4 +1,5 @@
 {% set theme_config = attribute(config.themes, config.system.pages.theme) %}
+{% set images = browser.browser == 'safari' ? 'theme://images/xlink.' : 'theme://images/' %}
 <!DOCTYPE html>
 <html lang="{{ grav.language.getActive ?: grav.theme.config.lang }}">
 <head>
@@ -33,10 +34,10 @@
 {% block header %}
     <div id="header">
         <div id="marquee">
-            <img id="dot-l" alt="pixel dot" class="pixel" src="{{ url('theme://images/pixel.svg') }}"/>
-            <img id="stamoulohta" alt="Stamoulohta" src="{{ url('theme://images/stamoulohta.svg') }}"/>
+            <img id="dot-l" alt="pixel dot" class="pixel" src="{{ url(images ~ 'pixel.svg') }}"/>
+            <img id="stamoulohta" alt="Stamoulohta" src="{{ url(images ~ 'stamoulohta.svg') }}"/>
             <h1 id="description">{{ page.title }}</h1>
-            <img id="dot-r" alt="pixel dot" class="pixel" src="{{ url('theme://images/pixel.svg') }}"/>
+            <img id="dot-r" alt="pixel dot" class="pixel" src="{{ url(images ~ 'pixel.svg') }}"/>
         </div>
         {% block header_navigation %}
             {% include 'partials/navigation.html.twig' %}
@@ -52,7 +53,7 @@
             {# TODO: writhe label's css. #}
             <input id="vim" type="text"/>
             <p>Design by <a href="#" target="_blank">Spyros Gangas</a>.</p>
-            <img id="logo" src="{{ url('theme://images/logo.svg') }}" alt="stamoulohta logo"/>
+            <img id="logo" src="{{ url(images ~ 'logo.svg') }}" alt="stamoulohta logo"/>
         </div>
     </div>
 {% endblock %}

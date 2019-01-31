@@ -19,10 +19,9 @@
             </div>
         </div><!-- .mdl-thesis -->
     </div><!-- .mdl-content -->
-    <div class="proj-link share"><p>
-            {% for key, value in page.header.share %}
-                <span class="proj-sr"><a target="_blank" href="{{ value }}">{{ key }}</a></span>
-            {% endfor %}
-        </p>
+    <div class="proj-link share">
+        {% for key, value in page.header.share %}
+            <a class="proj-sr" target="_blank" href="{{ value }}">{{ key }}</a>
+        {% endfor %}
     </div>
 {% endblock %}
