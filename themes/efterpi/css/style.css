@@ -345,6 +345,7 @@ h1#description:before {
 }
 
 .mdl-x {
+    display: block;
     position: absolute;
     text-align: center;
     right: 0;
@@ -621,7 +622,7 @@ textarea {
     text-decoration: none !important;
 }
 
-.mdl-x > span {
+.mdl-x span {
     color: white;
 }
 
@@ -675,7 +676,7 @@ textarea {
 
 @media only screen and (max-width: 750px) {
 
-    .mdl-x {
+    .mdl-x .btn {
         padding: 1rem 2rem;
         top: -.1rem;
     }

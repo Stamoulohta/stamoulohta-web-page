@@ -5,8 +5,8 @@
             {% if 'list' in page.taxonomy.category %}
                 {% include 'partials/filter.html.twig' %}
             {% endif %}
-            <a href="#">
-                <div class="btn blk mdl-x"><span>{{ "Close [ x ]"|e }}</span></div>
+            <a class="mdl-x" href="#">
+                <div class="btn blk"><span>{{ "Close [ x ]"|e }}</span></div>
             </a>
         </div><!-- .fixed-top -->
         {% block modal_content %}{% endblock %}

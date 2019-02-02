@@ -175,10 +175,11 @@ const Mutagen = function () {
         const btnSet = function (modal = null) {
             const element = modal ? modal : document;
             const id = modal ? modal.id : "";
-            element.querySelectorAll(".mdl-x > a").forEach(function (e) {
+            element.querySelectorAll(".mdl-x").forEach(function (e) {
                 e.href = `#${id}`;
-                if (mobile) e.text = modal ? "<" : "x";
-                else e.text = modal ? "Back [ < ]" : "Close [ x ]";
+                const sp = e.querySelector("span");
+                if (mobile) sp.innerText = modal ? "<" : "x";
+                else sp.innerText = modal ? "Back [ < ]" : "Close [ x ]";
             })
         };
 
@@ -280,6 +281,7 @@ const Mutagen = function () {
             clearTimeout(resizeTimer);
             resizeTimer = setTimeout(() => {
                 resizeAdjust();
+                inside = false;
                 window.onhashchange(prevModal = null)
             }, 250);
         };
