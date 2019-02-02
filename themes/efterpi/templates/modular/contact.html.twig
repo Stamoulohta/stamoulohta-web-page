@@ -14,9 +14,11 @@
                           placeholder="{{ page.header.form.placeholder }}"></textarea>
                 <div id="result"></div>
             </div>
-            <div id="send" class="btn blu" onclick="alert('click')">
-                <a href="sendmail.json">{{ page.header.form.submit }}</a>
-            </div>
+            <a id="send" href="sendmail.json">
+                <div class="btn blu">
+                    <span>{{ page.header.form.submit }}</span>
+                </div>
+            </a>
         </div><!-- .mdl-thesis -->
     </div><!-- .mdl-content -->
     <div class="proj-link share">

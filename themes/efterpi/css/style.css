@@ -186,7 +186,7 @@ h1#description:before {
     background-color: black;
 }
 
-.nav-item:hover a, .nav-item.active a {
+.nav-item:hover span, .nav-item.active span {
     color: white;
 }
 
@@ -194,7 +194,7 @@ h1#description:before {
     background-color: white;
 }
 
-.nav-item.current a {
+.nav-item.current span {
     color: black;
 }
 
@@ -531,6 +531,7 @@ textarea {
 }
 
 #send {
+    display: inline-block;
     margin-top: 1.5rem;
     width: 16rem;
 }
@@ -616,10 +617,11 @@ textarea {
 }
 
 .btn > a {
+    color: black;
     text-decoration: none !important;
 }
 
-.mdl-x > a:visited {
+.mdl-x > span {
     color: white;
 }
 
