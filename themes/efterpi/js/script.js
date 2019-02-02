@@ -28,8 +28,9 @@ const Mutagen = function () {
         const timeStep = 1;     // milliseconds
         const frameStep = 20;   // pixels
 
-        const CssModalMaxHeight = getComputedStyle(document.body).getPropertyValue('--modal-max-height').trim().slice(0, -1);
-        const CssModalWidth = getComputedStyle(document.body).getPropertyValue('--modal-width').trim().slice(0, -1);
+        const CssModalMaxHeight = getComputedStyle(document.body).getPropertyValue('--modal-max-height').trim();
+        const CssModalWidth = getComputedStyle(document.body).getPropertyValue('--modal-width').trim();
+        const CssModalMobileWidth = getComputedStyle(document.body).getPropertyValue('--modal-mobile-width').trim();
         const CssProjHeight = getComputedStyle(document.body).getPropertyValue('--proj-page-list-height').trim();
         let clientWidth = document.body.clientWidth;
         let mobile = false;
@@ -42,8 +43,8 @@ const Mutagen = function () {
 
         const setLimits = function () {
             documentHeight = document.body.clientHeight;
-            modalMaxHeight = documentHeight * (CssModalMaxHeight / 100);
-            modalWidth = mobile ? clientWidth * 0.9 : clientWidth * (CssModalWidth / 100);
+            modalMaxHeight = documentHeight * (parseInt(CssModalMaxHeight) / 100);
+            modalWidth = mobile ? clientWidth * (parseInt(CssModalMobileWidth) / 100) : clientWidth * (parseInt(CssModalWidth) / 100);
         };
 
         const setAnchor = function (id) {
@@ -116,7 +117,7 @@ const Mutagen = function () {
                     setTimeout(width, timeStep);
                     modal.style.width = `${currWidth}px`;
                 } else {
-                    modal.style.width = `${modalWidth}px`;
+                    modal.style.width = mobile ? CssModalMobileWidth : CssModalWidth;
                     modal.style.border = "solid white 1px";
                     height();
                 }
@@ -267,13 +268,21 @@ const Mutagen = function () {
             adapt(modal, targetHeight);
         };
 
-        window.onresize = _ => {
+        const resizeAdjust = function () {
             clientWidth = document.body.clientWidth;
             mobile = clientWidth < 750;
             btnSet();
         };
+        resizeAdjust();
 
-        window.onresize(null);
+        let resizeTimer;
+        window.onresize = _ => {
+            clearTimeout(resizeTimer);
+            resizeTimer = setTimeout(() => {
+                resizeAdjust();
+                window.onhashchange(prevModal = null)
+            }, 250);
+        };
 
         return {
             show: show,
