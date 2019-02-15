@@ -273,6 +273,11 @@ const Mutagen = function () {
             clientWidth = document.body.clientWidth;
             mobile = clientWidth < 750;
             btnSet();
+            if (!currModal) return;
+            setLimits();
+            setAnchor(currModal.id);
+            currModal.style.left = `${CssStartLeft}px`;
+            currModal.style.width = mobile ? CssModalMobileWidth : CssModalWidth;
         };
         resizeAdjust();
 
@@ -281,9 +286,7 @@ const Mutagen = function () {
             clearTimeout(resizeTimer);
             resizeTimer = setTimeout(() => {
                 resizeAdjust();
-                inside = false;
-                window.onhashchange(prevModal = null)
-            }, 250);
+            }, 150);
         };
 
         return {
