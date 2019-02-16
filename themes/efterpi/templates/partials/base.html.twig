@@ -22,8 +22,7 @@
     {{ assets.css() }}
 
     {% block javascripts %}
-        {% do assets.addJs('jquery', 100) %}
-        {% do assets.addJs('theme://js/script.js', 99) %}
+        {% do assets.addJs('theme://js/script.js', 100) %}
     {% endblock %}
     {{ assets.js() }}
 
@@ -59,10 +58,6 @@
 {% endblock %}
 
 {% block modals %}{% endblock %}
-
-{% block bottom %}
-    {{ assets.js('bottom') }}
-{% endblock %}
 
 </body>
 </html>

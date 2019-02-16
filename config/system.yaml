@@ -14,7 +14,6 @@ languages:
     override_locale: true
 
 home:
-  #  alias: '/home%23_about'
   alias: '/home'
   hide_in_urls: false
 
@@ -40,10 +39,10 @@ twig:
   autoescape: false
 
 assets:
-  css_pipeline: false #TODO: true in deployment
+  css_pipeline: true
   css_minify: true
   css_rewrite: true
-  js_pipeline: false  #TODO: true in deployment
+  js_pipeline: true
   js_minify: true
 
 errors:
