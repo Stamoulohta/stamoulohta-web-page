@@ -31,6 +31,11 @@ cache:
     method: file
   driver: auto
   prefix: 'g'
+  clear_images_by_default: true
+  cli_compatibility: true
+  lifetime: 604800
+  gzip: true
+  allow_webserver_gzip: true
 
 twig:
   cache: true
@@ -57,3 +62,5 @@ debugger:
 gpm:
   releases: stable
   verify_peer: true
+
+etag: true
