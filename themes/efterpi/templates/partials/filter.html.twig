@@ -1,18 +1,22 @@
-<div class="mdl-f list-ctl blk btn fl-l">
-    <menu id="operator">
-        <li id="|" class="active">|</li>
-        <li id="&">&</li>
-        <li id="!">!</li>
-    </menu>
-    <menu id="proglang">
-        {% for proglang in taxonomy.getTaxonomyItemKeys('proglang') %}
-            <li id="{{ proglang }}">{{ proglang }}</li>
-        {% endfor %}
-    </menu>
-    <span>-</span>
-    <menu id="platform">
-        {% for platform in taxonomy.getTaxonomyItemKeys('platform') %}
-            <li id="{{ platform }}">{{ platform }}</li>
-        {% endfor %}
-    </menu>
+<div class="mdl-f list-ctl fl-l">
+    <span id="tgl-filter" class="blk">F :</span>
+    <div id="filters" class="blk">
+        <menu id="operator">
+            <li id="|" class="active">|</li>
+            <li id="&">&</li>
+            <li id="!">!</li>
+        </menu>
+        <span class="filter-div">:</span>
+        <menu id="proglang">
+            {% for proglang in taxonomy.getTaxonomyItemKeys('proglang') %}
+                <li id="{{ proglang }}">{{ proglang }}</li>
+            {% endfor %}
+        </menu>
+        <span class="filter-div">-</span>
+        <menu id="platform">
+            {% for platform in taxonomy.getTaxonomyItemKeys('platform') %}
+                <li id="{{ platform }}">{{ platform }}</li>
+            {% endfor %}
+        </menu>
+    </div>
 </div>

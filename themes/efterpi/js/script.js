@@ -359,7 +359,9 @@ const Mutagen = function () {
      * Filters Projects.
      */
     (function () {
-        // TODO: use url query string
+        const tglFilter = document.getElementById("tgl-filter");
+        const filters = document.getElementById("filters");
+        let active = false;
         let selectors = Array.from(document.querySelectorAll("menu#porglang > li.active, menu#platform > li.active"));
         const or = document.getElementById('|');
         const and = document.getElementById('&');
@@ -425,10 +427,35 @@ const Mutagen = function () {
             filter();
         };
 
+        const clear = function () {
+            selectors.forEach((selector) => document.getElementById(selector).className = "");
+            selectors = [];
+            filter();
+        };
+
+        const separate = function () {
+            document.querySelectorAll(".filter-div").forEach(e => {
+                e.style.visibility = e.previousElementSibling.offsetTop === e.nextElementSibling.offsetTop ? "visible" : "hidden";
+            });
+        };
+
+        tglFilter.onclick = () => {
+            active = !active;
+            filters.style.height = active ? `${filters.scrollHeight}px` : "0";
+            if (active) {
+                separate();
+                tglFilter.className = "blk active";
+            } else {
+                setTimeout(() => tglFilter.className = "blk", 500);
+                clear();
+            }
+        };
+
         document.querySelectorAll(".tag-menu > li, .mdl-f li").forEach(e => {
             e.addEventListener('mousedown', e => e.preventDefault(), false);
             e.onclick = select;
         });
+
     })();
 
     /* Listeners */
@@ -436,7 +463,7 @@ const Mutagen = function () {
     /**
      * Mutate
      */
-    window.onhashchange = function () {
+    window.onhashchange = () => {
         const target = document.querySelector(":target");
         if (inside) animator.list();
         inside = target && target.matches(".proj-page");
