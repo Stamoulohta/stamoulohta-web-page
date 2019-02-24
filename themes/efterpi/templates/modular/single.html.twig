@@ -4,10 +4,10 @@
     <article class="mdl-content"
              data-meta='{{ page.header.metadata | json_encode(constant('JSON_UNESCAPED_SLASHES')) | raw }}'>
         <header>
-            <h3 class="mdl-title">{{ page.title }}</h3>
-            <h5 class="mdl-subtitle">{{ page.header.subtitle }}</h5>
+            <h1 class="mdl-title">{{ page.title }}</h1>
+            <h2 class="mdl-subtitle">{{ page.header.subtitle }}</h2>
             {% for info in page.header.info %}
-                <h5 class="mdl-info enclosed">{{ info }}</h5>
+                <h3 class="mdl-info enclosed">{{ info }}</h3>
             {% endfor %}
         </header>
         <main>

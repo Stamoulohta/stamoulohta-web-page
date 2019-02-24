@@ -2,10 +2,10 @@
 
 {% block modal_content %}
     <div class="mdl-content">
-        <h3 class="mdl-title">{{ page.title }}</h3>
-        <h5 class="mdl-subtitle">{{ page.header.subtitle }}</h5>
+        <h1 class="mdl-title">{{ page.title }}</h1>
+        <h2 class="mdl-subtitle">{{ page.header.subtitle }}</h2>
         {% for platform in page.header.info %}
-            <h5 class="mdl-info enclosed">{{ platform|safe_email }}</h5>
+            <h3 class="mdl-info enclosed">{{ platform|safe_email }}</h3>
         {% endfor %}
         <div class="mdl-thesis">
             <div id="input-window">
