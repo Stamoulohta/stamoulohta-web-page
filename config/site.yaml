@@ -14,8 +14,18 @@ metadata:
   generator: Grav
   description: Stamoulohta, Greek developer's personal web page and projects showcase.
   keywords: stamoulohta, stamoulis, developer, greece, software, application, programmer, best
+
+  #facebook meta
   fb:app_id: 371534563649815
   og:type: article
+  og:title: Stamoulohta
+  og:url: http://stamoulohta.com/#_about
+  og:image: http://stamoulogta.com/user/themes/efterpi/images/xlink.logo.svg
+
+  #twitter meta
   twitter:card: summary
   twitter:site: @stamoulohta
   twitter:creator: @stamoulohta
+  twitter:title: Stamoulohta
+  twitter:description: Stamoulohta, application developer based in Greece
+  twitter:image: http://stamoulogta.com/user/themes/efterpi/images/xlink.logo.svg
