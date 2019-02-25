@@ -19,6 +19,7 @@ metadata:
   fb:app_id: 371534563649815
   og:type: article
   og:title: Stamoulohta
+  og:description: Web and Android Application Developer
   og:url: http://stamoulohta.com/#_about
   og:image: http://stamoulohta.com/user/themes/efterpi/images/og.thump.png
 
@@ -27,5 +28,5 @@ metadata:
   twitter:site: @stamoulohta
   twitter:creator: @stamoulohta
   twitter:title: Stamoulohta
-  twitter:description: Stamoulohta, application developer based in Greece
+  twitter:description: Web and Android Application Developer
   twitter:image: http://stamoulohta.com/user/themes/efterpi/images/og.thump.png
