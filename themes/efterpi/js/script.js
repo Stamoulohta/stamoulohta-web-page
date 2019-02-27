@@ -307,7 +307,7 @@ const Mutagen = function () {
         const result = document.getElementById("result");
         const address = document.getElementById("sender");
         const submit = document.getElementById("send");
-        const anchor = submit.querySelector("a");
+        const span = submit.querySelector("span");
         let send = false;
         let contact = null;
         let current = null;
@@ -315,7 +315,7 @@ const Mutagen = function () {
         const showResult = function () {
             textarea.style.display = "none";
             result.style.display = "block";
-            anchor.innerText = "Reset [ < ]";
+            span.innerText = "Reset [ < ]";
             send = true;
         };
 
@@ -324,7 +324,7 @@ const Mutagen = function () {
             textarea.value = "";
             address.textContent = "null";
             textarea.style.display = "block";
-            anchor.innerText = "Send message [ > ]";
+            span.innerText = "Send message [ > ]";
             send = false;
         };
 
@@ -341,7 +341,7 @@ const Mutagen = function () {
             e.preventDefault();
             if (send) return reset();
             if (!contact) address.innerHTML = "<span class='red' >Please include a way for me to contact you.</span>";
-            else fetch(anchor.href, {
+            else fetch(submit.href, {
                 method: "POST",
                 body: JSON.stringify({message: textarea.value, sender: contact[0]}),
                 headers: {
