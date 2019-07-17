@@ -9,7 +9,7 @@ projects lihgt on resources so they can be run in low end machines. I try not to
 to achieve mondain tasks which leads to faster and more responsive applications. I will always use best in class
 technologies that are supported by the industry. When I am not coding, you can find me in the mountains pushing my
 limits on my enduro bike or in the studio doing my bi-weekly podcast. I also play music at bars when the owner goes on
-vacations. Finally I am the proud owner of the best dog in the world. Didi
+vacations. Finally I am the proud owner of the best dog in the world, Didi.
 
 Dont hesitate to drop me a line in the contact form. I hope we can work together in the future.
 
