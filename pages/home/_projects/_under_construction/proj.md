@@ -1,4 +1,4 @@
-Wordpress plugin that shows -you guessed it- an **under construction facade** to all unsigned users. It is very easy
+WordPress plugin that shows -you guessed it- an **under construction facade** to all unsigned users. It is very easy
 to use because it barely needs any configuration. It works seamlessly in the background while you _working_ on your
 website. Publishing your great new website is just a matter of deactivating the plugin via the _Dashboard_. I realize
 _and I hope_ this will be a temporary plugin so I have been very conscious in regard of leaving no residual data on
