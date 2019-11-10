@@ -1,5 +1,10 @@
 {% extends 'partials/base.html.twig' %}
 
+{% block javascripts %}
+    {{ parent() }}
+    {% do assets.addJs('theme://js/script.js', 100) %}
+{% endblock %}
+
 {% block modals %}
     {% for module in page.collection %}
         {{ module.content }}

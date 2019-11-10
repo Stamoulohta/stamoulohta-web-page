@@ -21,9 +21,7 @@
     {% endblock %}
     {{ assets.css() }}
 
-    {% block javascripts %}
-        {% do assets.addJs('theme://js/script.js', 100) %}
-    {% endblock %}
+    {% block javascripts %}{% endblock %}
     {{ assets.js() }}
 
 {% endblock head%}
