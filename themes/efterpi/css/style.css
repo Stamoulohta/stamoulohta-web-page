@@ -235,15 +235,6 @@ h1#description:before {
     text-align: center;
 }
 
-#vim {
-    position: absolute;
-    left: 0;
-    width: 100%;
-    border: none;
-    background-color: transparent;
-    color: white;
-}
-
 .footer p {
     font-size: 1em;
     margin: 0;
