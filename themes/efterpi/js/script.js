@@ -340,8 +340,10 @@ const Mutagen = function () {
         submit.onclick = function (e) {
             e.preventDefault();
             if (send) return reset();
-            if (!contact) address.innerHTML = "<span class='red' >Please include a way for me to contact you.</span>";
-            else fetch(submit.href, {
+            if (!contact){
+                address.innerHTML = "<span class='red' >Please include a way for me to contact you.</span>";
+                address.focus();
+            } else fetch(submit.href, {
                 method: "POST",
                 body: JSON.stringify({message: textarea.value, sender: contact[0]}),
                 headers: {

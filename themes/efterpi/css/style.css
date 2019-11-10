@@ -14,7 +14,7 @@
     --modal-max-height: 75%; /* XXX: keep as percentage */
     --modal-width: 60%; /* XXX: keep as percentage */
     --modal-mobile-width: 90%; /* XXX: keep as percentage */
-    --textarea-height: 30rem;
+    --textarea-height: 25rem;
 }
 
 * {

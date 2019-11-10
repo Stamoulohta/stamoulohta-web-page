@@ -7,7 +7,6 @@
 !/plugins/sendmail
 !/plugins/update
 /themes/antimatter
-stamoulohta_*.png
 
 # ECLIPSE #
 .buildpath
