@@ -121,7 +121,7 @@ const Mutagen = function () {
                     modal.style.border = "solid white 1px";
                     height();
                 }
-            })()
+            })();
         };
 
         const hide = function (modal) {
@@ -360,25 +360,41 @@ const Mutagen = function () {
     /**
      * Filters Projects.
      */
-    (function () {
+    const shieve = function () {
+        const modernBrowser = !!window.history.replaceState;
         const tglFilter = document.getElementById("tgl-filter");
         const filters = document.getElementById("filters");
-        let active = false;
-        let selectors = Array.from(document.querySelectorAll("menu#porglang > li.active, menu#platform > li.active"));
+        let topBarShowing = false;
+        const currURL = modernBrowser ? new URL(window.location.href) : null;
         const or = document.getElementById('|');
         const and = document.getElementById('&');
         const not = document.getElementById('!');
+        const clsActive = "active";
+
+        let selectors = modernBrowser && currURL.hash === "#_projects" ? currURL.searchParams.getAll("selectors[]") : Array.from(document.querySelectorAll("menu#porglang > li.active, menu#platform > li.active"));
         let operators = {
-            and: and.className === "active",
-            not: not.className === "active"
+            rel: modernBrowser && currURL.hash === "#_projects" ? currURL.searchParams.get('rel') ? currURL.searchParams.get('rel') : "or" : and.className === clsActive ? "and" : "or",
+            not: modernBrowser && currURL.hash === "#_projects" ? currURL.searchParams.get('not') === "true" : not.className === clsActive
+        };
+
+        const setQuery = function () {
+            if (!modernBrowser) {
+                return;
+            }
+            currURL.href = window.location.href;
+            ["rel", "not", "selectors[]"].forEach(arg => currURL.searchParams.delete(arg));
+            if (operators.not) currURL.searchParams.set("not", "true");
+            if (operators.rel === "and") currURL.searchParams.set("rel", "and");
+            selectors.forEach(selector => currURL.searchParams.append("selectors[]", selector));
+            window.history.replaceState(null, document.title, currURL);
         };
 
         const filter = function () {
             if (selectors.length !== 0) {
                 projects.forEach(function (project) {
                     selectors.some(selector => {
-                        project.active = project.tags.includes(selector) ? !operators.not : operators.not;
-                        return project.active ? !operators.and : operators.and;
+                        project.active = project.tags.includes(selector) ^ operators.not;
+                        return project.active ^ operators.rel === "and";
                     })
                 });
             } else {
@@ -391,24 +407,24 @@ const Mutagen = function () {
             switch (selector) {
                 case not:
                     operators.not = !operators.not;
-                    selector.className = operators.not ? "active" : "";
+                    selector.className = operators.not ? clsActive : "";
                     return true;
                 case and:
-                    operators.and = true;
+                    operators.rel = "and";
                     or.className = "";
-                    selector.className = "active";
+                    selector.className = clsActive;
                     return true;
                 case or :
-                    operators.and = false;
+                    operators.rel = "or";
                     and.className = "";
-                    selector.className = "active";
+                    selector.className = clsActive;
                     return true;
             }
             return false;
         };
 
         const activate = function (selector) {
-            selector.className = "active";
+            selector.className = clsActive;
             selectors.push(selector.innerText);
         };
 
@@ -426,39 +442,65 @@ const Mutagen = function () {
             if (inside) window.location.hash = "#_projects";
             const selector = document.getElementById(tag.target.innerText);
             if (!toggleOperator(selector)) toggle(selector);
+            setQuery();
             filter();
         };
 
-        const clear = function () {
+        const reset = function () {
             selectors.forEach((selector) => document.getElementById(selector).className = "");
+            or.className = clsActive;
+            and.className = not.className = "";
             selectors = [];
+            operators.not = false;
+            operators.rel = "or";
+            setQuery();
             filter();
         };
 
+        /** Removes ugly separators when filters span more than one line. */
         const separate = function () {
             document.querySelectorAll(".filter-div").forEach(e => {
                 e.style.visibility = e.previousElementSibling.offsetTop === e.nextElementSibling.offsetTop ? "visible" : "hidden";
             });
         };
 
-        tglFilter.onclick = () => {
-            active = !active;
-            filters.style.height = active ? `${filters.scrollHeight}px` : "0";
-            if (active) {
+        const filtersBar = function (show = !topBarShowing, immediate = false) {
+            if (show) {
                 separate();
                 tglFilter.className = "blk active";
+                filters.style.height = immediate ? "auto" : `${filters.scrollHeight}px`;
             } else {
-                setTimeout(() => tglFilter.className = "blk", 500);
-                clear();
+                reset();
+                setTimeout(() => {
+                    tglFilter.className = "blk"
+                }, filters.style.height === "auto" ? 0 : 500);
+                filters.style.height = "0";
             }
+            topBarShowing = show;
         };
+
+        if (window.location.hash === "#_projects") {
+            (function () {
+                selectors.forEach(selector => document.getElementById(selector).className = clsActive);
+                or.className = operators.rel === "or" ? clsActive : "";
+                and.className = operators.rel === "and" ? clsActive : "";
+                not.className = operators.not ? clsActive : "";
+                setQuery();
+                if (selectors.length === 0) {
+                    return;
+                }
+                filtersBar(true, true);
+                filter();
+            })();
+        }
 
         document.querySelectorAll(".tag-menu > li, .mdl-f li").forEach(e => {
             e.addEventListener('mousedown', e => e.preventDefault(), false);
             e.onclick = select;
         });
+        tglFilter.onclick = () => filtersBar();
 
-    })();
+    };
 
     /* Listeners */
 
@@ -485,6 +527,7 @@ const Mutagen = function () {
         }
     };
 
+    shieve();
     /* Triggers */
     if (window.location.hash) window.onhashchange(null);
     else window.location.hash = "#_about";

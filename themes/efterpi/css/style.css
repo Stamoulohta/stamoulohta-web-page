@@ -326,10 +326,12 @@ h1#description:before {
 #tgl-filter {
     cursor: pointer;
     position: absolute;
+    z-index: 1;
     padding: 0 .5rem;
 }
 
 #filters {
+    z-index: 0;
     height: 0;
     padding: 0 1rem 0 3rem;
     overflow: hidden;
