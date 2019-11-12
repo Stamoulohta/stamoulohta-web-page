@@ -223,7 +223,6 @@ const Mutagen = function () {
         };
 
         const spot = function (target, animate = true) {
-            // TODO: ensure display = "";
             if (target && !target.matches(".modal")) {
                 const project = target.closest(".mdl-project");
                 project.style.border = "none";
@@ -439,7 +438,10 @@ const Mutagen = function () {
         };
 
         const select = function (tag) {
-            if (inside) window.location.hash = "#_projects";
+            if (inside) {
+                window.location.hash = "#_projects";
+            }
+            filtersBar(true, inside);
             const selector = document.getElementById(tag.target.innerText);
             if (!toggleOperator(selector)) toggle(selector);
             setQuery();
