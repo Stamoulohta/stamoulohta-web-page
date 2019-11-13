@@ -4,17 +4,18 @@
 }
 
 :root {
-    --background-color:#05AFDF;
-    --tag-color:#F8E71C;
-    --share-bg-color:#0065DA;
+    --background-color: #05AFDF;
+    --tag-color: #F8E71C;
+    --share-bg-color: #0065DA;
     --input-color: #5FF000;
-    --footer-height:1.2rem;
-    --nav-item-width: 15rem;
+    --footer-height: 1.2rem;
+    --nav-item-width: 9rem;
     --proj-page-list-height: 15.8rem;
     --modal-max-height: 75%; /* XXX: keep as percentage */
     --modal-width: 60%; /* XXX: keep as percentage */
     --modal-mobile-width: 90%; /* XXX: keep as percentage */
     --textarea-height: 25rem;
+    --filters-margin-right: 5rem;
 }
 
 * {
@@ -25,8 +26,8 @@
 }
 
 html {
-    width:100%;
-    font-size: 14px;
+    width: 100%;
+    font-size: 12px;
     overflow-y: auto;
     box-sizing: border-box;
     -webkit-box-sizing: border-box;
@@ -37,10 +38,10 @@ body {
     position: relative;
     min-height: 100vh;
     width: 100%;
-    margin:0;
+    margin: 0;
     overflow: hidden;
     padding-bottom: var(--footer-height);
-    background-color:var(--background-color);
+    background-color: var(--background-color);
     color: white;
 }
 
@@ -119,11 +120,11 @@ a:active {
 }
 
 h1 {
-    margin:0;
+    margin: 0;
 }
 
 .bit {
-    display:inline-block;
+    display: inline-block;
 }
 
 .pixel {
@@ -150,10 +151,11 @@ h1 {
 }
 
 h1#description {
-    display: inline-block;
+    display: block;
     position: relative;
-    right: 24rem;
-    bottom: 0.2rem;
+    top: 2rem;
+    bottom: 0;
+    right: 0;
     font-weight: normal;
     font-size: 2.25rem;
 }
@@ -167,11 +169,12 @@ h1#description:before {
 .main-nav {
     display: flex;
     flex-direction: column;
-    justify-content: space-around;
+    justify-content: center;
     align-items: flex-end;
     width: 20%;
     min-width: var(--nav-item-width);
     height: 9rem;
+    min-height: 30rem;
     margin-top: 5rem;
     color: black;
     font-size: 1.5rem;
@@ -180,6 +183,7 @@ h1#description:before {
 .nav-item {
     display: block;
     width: var(--nav-item-width);
+    margin: 1rem 0;
 }
 
 .nav-item:hover, .nav-item.active {
@@ -226,11 +230,11 @@ h1#description:before {
 /** FOOTER **/
 
 .footer {
-    position:absolute;
-    margin:0;
-    bottom:0;
-    left:0;
-    right:0;
+    position: absolute;
+    margin: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
     height: var(--footer-height);
     text-align: center;
 }
@@ -244,7 +248,7 @@ h1#description:before {
 
 .modal {
     /* TODO: Remove scrollbar */
-    display:block;
+    display: block;
     position: absolute;
     box-sizing: content-box;
     max-height: var(--modal-max-height);
@@ -252,7 +256,7 @@ h1#description:before {
     width: 0;
     margin: 0;
     border: 0 solid white;
-    background-color:var(--background-color);
+    background-color: var(--background-color);
     overflow-y: hidden;
     z-index: 1984;
 }
@@ -303,7 +307,7 @@ h1#description:before {
     flex-direction: row;
     flex-wrap: wrap;
     font-size: 1.35rem;
-    max-width: calc(100% - 11.2rem);
+    max-width: calc(100% - var(--filters-margin-right));
     cursor: default;
 }
 
@@ -368,7 +372,7 @@ h1#description:before {
 }
 
 .mdl-content {
-    margin: 3rem;
+    margin: 1rem;
 }
 
 .mdl-project {
@@ -381,7 +385,7 @@ h1#description:before {
 }
 
 .expand {
-    margin: 3rem 0 1rem 9rem;
+    margin: 0 0 1rem 3rem;
 }
 
 .mdl-proj-content {
@@ -445,8 +449,8 @@ h1#description:before {
     margin: 3rem 6rem;
 }
 
-.mdl-thesis p{
-    margin: 2rem 0 0 0;
+.mdl-thesis p {
+    margin: 3rem 0;
     text-align: justify;
 }
 
@@ -622,7 +626,7 @@ textarea {
 /*** BUTTONS ***/
 
 .btn {
-    display:block;
+    display: block;
     padding: .1rem 1rem .2rem 1rem;
     font-size: 1.35rem;
 }
@@ -630,6 +634,15 @@ textarea {
 .btn > a {
     color: black;
     text-decoration: none !important;
+}
+
+.btn.expand {
+    padding: 0;
+}
+
+.mdl-x .btn {
+    top: -.1rem;
+    padding: 1rem 2rem;
 }
 
 .mdl-x span {
@@ -640,54 +653,56 @@ textarea {
     color: black;
 }
 
-/** MOBILE **/
+/** MEDIA QUERIES **/
 
-
-@media only screen and (max-width: 1050px) {
-
-
+@media all and (min-width: 750px) {
     :root {
-        --nav-item-width: 9rem;
+        --filters-margin-right: 12rem;
     }
 
-    html {
-        font-size: 12px;
-    }
-
-    .main-nav {
-        min-height: 30rem;
-        justify-content: center;
-    }
-
-    .nav-item {
-        margin: 1rem 0;
-    }
-
-    h1#description {
-        display: block;
-        top: 2rem;
-        bottom: 0;
-        right: 0;
-    }
-
-    .mdl-content {
-        margin: 1rem;
-    }
-
-    .mdl-thesis {
-        margin: 3rem 0;
-    }
-
-    .expand {
-        margin-left: 3rem;
-        padding: 0;
+    .mdl-x .btn {
+        padding: .1rem 1rem .2rem 1rem;
+        top: 0;
     }
 }
 
-@media only screen and (max-width: 750px) {
+@media all and (min-width: 1050px) {
 
-    .mdl-x .btn {
-        padding: 1rem 2rem;
-        top: -.1rem;
+
+    :root {
+        --nav-item-width: 15rem;
+    }
+
+    html {
+        font-size: 14px;
+    }
+
+    .main-nav {
+        min-height: 0;
+        justify-content: space-around;
+    }
+
+    .nav-item {
+        margin: 0;
+    }
+
+    h1#description {
+        display: inline-block;
+        top: 0;
+        bottom: 0.2rem;
+        right: 24rem;
+    }
+
+    .mdl-content {
+        margin: 3rem;
+    }
+
+    .mdl-thesis {
+        margin-top: 2rem;
+        margin-bottom: 0;
+    }
+
+    .expand {
+        margin: 3rem 0 1rem 9rem;
     }
 }
