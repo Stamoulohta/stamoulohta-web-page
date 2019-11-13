@@ -462,7 +462,8 @@ const Mutagen = function () {
         /** Removes ugly separators when filters span more than one line. */
         const separate = function () {
             document.querySelectorAll(".filter-div").forEach(e => {
-                e.style.visibility = e.previousElementSibling.offsetTop === e.nextElementSibling.offsetTop ? "visible" : "hidden";
+                // FIXME: offsetTop breaks during width animations. Only occurs when filters are triggered by url query.
+                e.style.display = e.previousElementSibling.offsetTop === e.nextElementSibling.offsetTop ? "inline" : "none";
             });
         };
 
