@@ -342,6 +342,7 @@ const Mutagen = function () {
             if (!contact){
                 address.innerHTML = "<span class='red' >Please include a way for me to contact you.</span>";
                 address.focus();
+                if("vibrate" in navigator) window.navigator.vibrate([100, 50, 250]);
             } else fetch(submit.href, {
                 method: "POST",
                 body: JSON.stringify({message: textarea.value, sender: contact[0]}),
