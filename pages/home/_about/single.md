@@ -1,4 +1,4 @@
-Hi, My name is George Stamoulis aka stamoulohta and I am a freelance application developer. I mostly work on projects
+Hello world, My name is George Stamoulis aka stamoulohta and I am a freelance application developer. I mostly work on projects
 for the android, web and Linux platforms but I am always open to projects for developing new skills. Coding for
 me is more than a profession. It signifies challenge, functionality and logic which are among the things I strive in
 life. My skills include c, cpp, java, php, js, python, sh, sql, html, css. My influence and inspiration has always
