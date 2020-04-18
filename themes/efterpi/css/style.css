@@ -446,7 +446,7 @@ h1#description:before {
 
 .mdl-thesis {
     font-size: 1.4rem;
-    margin: 3rem 6rem;
+    margin: 3rem 1rem;
 }
 
 .mdl-thesis p {
@@ -698,8 +698,7 @@ textarea {
     }
 
     .mdl-thesis {
-        margin-top: 2rem;
-        margin-bottom: 0;
+        margin: 3rem 6rem;
     }
 
     .expand {
