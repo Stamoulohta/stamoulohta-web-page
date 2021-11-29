@@ -8,6 +8,7 @@
     --tag-color: #F8E71C;
     --share-bg-color: #0065DA;
     --input-color: #5FF000;
+    --error-color:#df1005;
     --footer-height: 1.2rem;
     --nav-item-width: 9rem;
     --proj-page-list-height: 15.8rem;
@@ -225,6 +226,12 @@ h1#description:before {
     max-width: 50%;
     bottom: -1px;
     right: 0;
+}
+
+/** ERROR **/
+.error {
+    text-align: center;
+    color: var(--error-color);
 }
 
 /** FOOTER **/

@@ -1,3 +1,3 @@
-#This page doesn't exist!
+#:\\ address\_invalid /:
 
-please see yourself out.
+Why don't you go [home](/)?
