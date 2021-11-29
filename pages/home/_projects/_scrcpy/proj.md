@@ -9,10 +9,10 @@ machine, changed with every orientation change on the server (android) device. T
 a [pull request][pl] that adds an option to lock the client window in a specific orientation. Oh, the joys of open
 source software and community driven development!
 
-[pl]: https://github.com/Genymobile/scrcpy/pull/1151
+[pl]: https://github.com/Genymobile/scrcpy/pull/1151?target=_blank
 
-[sc]: https://github.com/Genymobile/scrcpy
+[sc]: https://github.com/Genymobile/scrcpy?target=_blank
 
-[rp]: https://www.raspberrypi.org/
+[rp]: https://www.raspberrypi.org/?target=_blank
 
 [modeline]: # ( vim: set ts=2 sw=2 expandtab wrap linebreak nolist textwidth=0 wrapmargin=0 fileencoding=utf-8: )
