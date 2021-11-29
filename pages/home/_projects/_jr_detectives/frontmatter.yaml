@@ -1,0 +1,38 @@
+vim: ts=2:sw=2:expandtab:fileencoding=utf-8
+
+title: jr detectives
+subtitle: solve the riddles and find the hidden treasure
+
+taxonomy:
+  category: project
+  platform: [android]
+  proglang: [java, xml, json]
+
+
+visit:
+  english: https://play.google.com/store/apps/details?id=com.stamoulohta.juniordetectives.en
+  geek: https://play.google.com/store/apps/details?id=com.stamoulohta.juniordetectives.gr
+
+download:
+  english: https://play.google.com/store/apps/details?id=com.stamoulohta.juniordetectives.en
+  greek: https://play.google.com/store/apps/details?id=com.stamoulohta.juniordetectives.gr
+
+share:
+  fb: https://www.facebook.com/sharer/sharer.php?u=http%3A//stamoulohta.com/%23_junior_detectives
+  tw: https://twitter.com/home?status=http%3A//stamoulohta.com/%23_junior_detectives
+  li: https://www.linkedin.com/shareArticle?mini=true&url=http%3A//stamoulohta.com/%23_junior_detectives&title=%20Junior%20Detectives&summary=treasure%20hunt%20android%20app
+
+metadata:
+  description: Android treasure hunt game
+  keywords: treasure, hunt, game, riddles, android, mobile
+
+  #facebook meta
+  og:title: Junior Detectives
+  og:url: http://stamoulohta.com/#_junior_detectives
+  og:image: http://stamoulohta.com/user/themes/efterpi/images/logo.svg
+
+  #twitter meta
+  twitter:title: Junior Detectives
+  twitter:description: Android treasure hunt game
+  twitter:image: http://stamoulohta.com/user/themes/efterpi/images/logo.svg
+
