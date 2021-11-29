@@ -1,0 +1,32 @@
+vim: ts=2:sw=2:expandtab:fileencoding=utf-8
+
+title: scrcpy
+subtitle: mirror your android device screen
+
+taxonomy:
+  category: pull request
+  platform: [android]
+  proglang: [java, c]
+
+download:
+  git: https://github.com/Genymobile/scrcpy
+
+share:
+  fb: https://www.facebook.com/sharer/sharer.php?u=http%3A//stamoulohta.com/%23_scrcpy
+  tw: https://twitter.com/home?status=http%3A//stamoulohta.com/%23_scrcpy
+  li: https://www.linkedin.com/shareArticle?mini=true&url=http%3A//stamoulohta.com/%23_scrcpy&title=scrcpy&summary=mirror%20your%20android%20phone%20screen
+
+metadata:
+  description: Display and control of Android devices
+  keywords: andoird, screen, mirror, control, controll, display
+
+  #facebook meta
+  og:title: scrcpy
+  og:url: http://stamoulohta.com/#_scrcpy
+  og:image: http://stamoulohta.com/user/themes/efterpi/images/logo.svg
+
+  #twitter meta
+  twitter:title: scrcpy
+  twitter:description: Display and control of Android devices
+  twitter:image: http://stamoulohta.com/user/themes/efterpi/images/logo.svg
+
