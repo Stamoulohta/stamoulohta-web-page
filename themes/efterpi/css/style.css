@@ -465,29 +465,28 @@ h1#description:before {
     color: white;
 }
 
-.proj-dl + .proj-dl:before {
+.proj-lk + .proj-lk:before {
     content: '|';
     margin: 0 .5em;
 }
 
-.proj-sr + .proj-sr:before {
-    content: '|';
-    margin: 0 .5em;
-}
-
-.download {
+.download, .visit {
     background-color: black;
-}
-
-.proj-dl:first-of-type:before {
-    content: "Download: ";
 }
 
 .share {
     background-color: var(--share-bg-color);
 }
 
-.proj-sr:first-of-type:before {
+.download .proj-lk:first-of-type:before {
+    content: "Download: ";
+}
+
+.visit .proj-lk:first-of-type:before {
+    content: "Visit: ";
+}
+
+.share .proj-lk:first-of-type:before {
     content: "Share: ";
 }
 

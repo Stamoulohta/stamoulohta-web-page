@@ -20,15 +20,20 @@
                 </div>
             </main>
         </div><!-- .mdl-proj-content -->
+        <div class="proj-link visit details">
+            {% for key, value in page.header.visit %}
+                <a class="proj-lk" target="_blank" href="{{ value }}">{{ key }}</a>
+            {% endfor %}
+        </div>
         <div class="proj-link download details">
-            {% for key, value in page.header.link %}
-                <a class="proj-dl" target="_blank" href="{{ value }}">{{ key }}</a>
+            {% for key, value in page.header.download %}
+                <a class="proj-lk" target="_blank" href="{{ value }}">{{ key }}</a>
             {% endfor %}
         </div>
         <br/>
         <div class="proj-link share details">
             {% for key, value in page.header.share %}
-                <a class="proj-sr" target="_blank" href="{{ value }}">{{ key }}</a>
+                <a class="proj-lk" target="_blank" href="{{ value }}">{{ key }}</a>
             {% endfor %}
         </div>
     </article>
