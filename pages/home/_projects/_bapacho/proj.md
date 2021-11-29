@@ -22,7 +22,7 @@ Lastly I am always busy with code reviews and smaller features and bug ~~introdu
 
 [zl]: https://zeelandia.com?target=_blank
 
-[sp]: https://stipe.com?target=_blank
+[sp]: https://stripe.com?target=_blank
 
 [eq]: https://laravel.com/docs/master/eloquent?target=_blank
 

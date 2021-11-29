@@ -1,6 +1,6 @@
 vim: ts=2:sw=2:expandtab:fileencoding=utf-8
 
-title: jr detectives
+title: jr_detectives
 subtitle: solve the riddles and find the hidden treasure
 
 taxonomy:
@@ -8,10 +8,8 @@ taxonomy:
   platform: [android]
   proglang: [java, xml, json]
 
-
 visit:
-  english: https://play.google.com/store/apps/details?id=com.stamoulohta.juniordetectives.en
-  geek: https://play.google.com/store/apps/details?id=com.stamoulohta.juniordetectives.gr
+  website: https://juniordetectivesapp.com/
 
 download:
   english: https://play.google.com/store/apps/details?id=com.stamoulohta.juniordetectives.en
