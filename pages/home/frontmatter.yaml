@@ -12,7 +12,7 @@ author:
   email: g.a.stamoulis@gmail.com
 
 content:
-  items: @self.modular
+  items: '@self.modular'
   order:
     by: default
     dir: desc
