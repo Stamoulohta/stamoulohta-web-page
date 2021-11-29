@@ -1,0 +1,34 @@
+vim: ts=2:sw=2:expandtab:fileencoding=utf-8
+
+title: bapacho
+subtitle: have bread miss the baker
+
+taxonomy:
+  category: project
+  platform: [web]
+  proglang: [php, js, sql]
+
+visit:
+  web: https://bapacho.com
+download:
+  andoird: https://play.google.com/store/apps/details?id=nl.designs.bapacho&hl=uz&gl=US
+  iOS: https://apps.apple.com/cz/app/bapacho/id1528865051
+
+share:
+  fb: https://www.facebook.com/sharer/sharer.php?u=http%3A//stamoulohta.com/%23_bapacho
+  tw: https://twitter.com/home?status=http%3A//stamoulohta.com/%23_bapacho
+  li: https://www.linkedin.com/shareArticle?mini=true&url=http%3A//stamoulohta.com/%23_bapacho&title=%20Bapacho&summary=bakeries%20online%20marketplace
+
+metadata:
+  description: Bakeries online marketpcace applicaction
+  keywords: zeelandia, bapacho, market place, b2b2c, baker, bakeries, online
+
+  #facebook meta
+  og:title: Bapacho
+  og:url: http://stamoulohta.com/#_bapacho
+  og:image: http://stamoulohta.com/user/themes/efterpi/images/logo.svg
+
+  #twitter meta
+  twitter:title: Bapacho
+  twitter:description: Bakeries marketplace application
+  twitter:image: http://stamoulohta.com/user/themes/efterpi/images/logo.svg
