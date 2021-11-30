@@ -11,8 +11,13 @@ content:
   items: '@self.modular'
   pagination: false
   order:
-    by: date
-    dir: desc
+    by: default
+    dir: asc
+    custom:
+      - _bapacho
+      - _jr_detectives
+      - _scrcpy
+      - _dict_suite
 
 share:
   fb: https://www.facebook.com/sharer/sharer.php?u=http%3A//stamoulohta.com/%23_projects
