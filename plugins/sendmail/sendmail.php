@@ -39,6 +39,6 @@ class SendmailPlugin extends Plugin
         $subject = isset($header->subject) ? $header->subject : "Mail from {$this->grav['uri']->host()}";
         $receiver = isset($header->receiver) ? $header->receiver : "g.a.stamoulis@gmail.com";
 
-        return mail($receiver, $subject, $input['message'], ['from' => $input['sender']]);
+        return mail($receiver, $subject, $input['message']);
     }
 }
