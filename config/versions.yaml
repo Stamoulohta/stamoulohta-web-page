@@ -1,7 +1,0 @@
-core:
-  grav:
-    version: 1.7.25
-    history:
-      - { version: 1.7.12, date: '2021-04-17 10:40:56' }
-      - { version: 1.7.25, date: '2021-11-29 11:49:30' }
-    schema: 1.7.0_2020-11-20_1
